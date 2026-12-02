@@ -5,7 +5,9 @@ description: "Write to me and tell me what you are working on."
 type: page
 ---
 
-Email me at [hola@citlallihg.com](mailto:hola@citlallihg.com). I reply within one business day.
+I reply within one business day.
+
+{{< contacto >}}
 
 ## What helps to include
 
