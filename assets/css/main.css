@@ -7,6 +7,7 @@
   --surface-soft: #F2F5FA;
   --surface-chip: #E8EEF6;
   --surface-band: #2D235E;
+  --surface-hero: #D9E1EC;
 
   --ink: #1B1630;
   --heading: #2D235E;
@@ -51,6 +52,7 @@
     --surface-soft: #1B1830;
     --surface-chip: #242040;
     --surface-band: #0B0916;
+    --surface-hero: #1B1830;
 
     --ink: #EEEBF7;
     --heading: #EEEBF7;
@@ -384,7 +386,25 @@ body.menu-open { overflow: hidden; }
 .hero {
   position: relative;
   padding: var(--space-9) 0 var(--space-8);
-  background: var(--surface-soft);
+  background: var(--surface-hero);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(620px circle at var(--hero-x, 50%) var(--hero-y, 40%), color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%);
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.hero:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { display: none; }
 }
 
 .hero-inner { position: relative; z-index: 1; }
