@@ -1,0 +1,37 @@
+<script>
+(function () {
+  try {
+    var KEY = 'citlallihg-lang';
+    var params = new URLSearchParams(location.search);
+    var forced = params.get('lang');
+
+    if (forced === 'auto') {
+      localStorage.removeItem(KEY);
+    } else if (forced === 'es' || forced === 'en') {
+      localStorage.setItem(KEY, forced);
+    }
+
+    var stored = localStorage.getItem(KEY);
+    var current = (document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
+    var preferred = stored;
+
+    if (!preferred) {
+      var browser = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
+      preferred = browser.toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+    }
+
+    if (preferred === current) return;
+
+    var link = document.querySelector('link[rel="alternate"][hreflang^="' + preferred + '"]');
+    if (!link) return;
+
+    var path = new URL(link.getAttribute('href'), location.origin).pathname;
+    params.delete('lang');
+    var query = params.toString();
+
+    location.replace(path + (query ? '?' + query : '') + location.hash);
+  } catch (error) {
+    /* sin JavaScript o sin almacenamiento: se queda en el idioma servido */
+  }
+})();
+</script>

@@ -69,6 +69,8 @@ El sitio es bilingüe por defecto: ninguna pieza se publica en un solo idioma.
 - El inglés pasa por el pipeline de [docs/idioma](docs/idioma/README.md): glosario, edición nativa y verificación.
 - El CI ejecuta `node scripts/check-traduccion.mjs` antes de construir. Si falta el par, no coinciden las secciones o quedan residuos de español, no se publica.
 - Los pull requests usan la plantilla con el checklist de traducción.
+- **Detección de idioma:** al entrar, si el navegador no está en español y no hay preferencia guardada, se redirige a la versión equivalente en /en/; y al revés. La elección manual en el selector se guarda y manda sobre la detección.
+- Para forzar un idioma: ?lang=es, ?lang=en; para volver a la detección automática: ?lang=auto.
 
 ## Revisión
 
