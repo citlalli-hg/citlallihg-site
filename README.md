@@ -26,7 +26,7 @@ README.md
 
 ## Cómo se publica
 
-Hay dos entornos. El proceso completo está en [PROCESO.md](PROCESO.md).
+Hay dos entornos. El proceso completo está en [PROCESO.md](PROCESO.md) y la guía de publicación paso a paso en [docs/publicacion.md](docs/publicacion.md).
 
 | Rama | Entorno | URL |
 |---|---|---|
