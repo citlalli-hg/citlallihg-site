@@ -931,7 +931,7 @@ body.menu-open { overflow: hidden; }
 
 .filter {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-2);
   min-height: 44px;
   padding: 0 var(--space-4);
