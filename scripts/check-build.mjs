@@ -58,6 +58,12 @@ for (const file of htmlFiles) {
     if (!/\balt=/.test(img)) errors.push(`${page}: imagen sin alt.`);
   }
 
+  const hreflangs = [...html.matchAll(/hreflang="?([A-Za-z-]+)"?/g)].map((match) => match[1].toLowerCase());
+  const languages = [...new Set(hreflangs.filter((lang) => lang !== 'x-default').map((lang) => lang.slice(0, 2)))];
+  if (languages.length < 2 && !page.endsWith('/404.html')) {
+    warnings.push(`${page}: sin versión en el otro idioma (hreflang).`);
+  }
+
   if (expectIndex && !/content="index,follow/.test(html)) {
     errors.push(`${page}: se publicaría con noindex.`);
   }

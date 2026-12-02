@@ -1,5 +1,6 @@
 ---
 title: "About"
+translationKey: "about"
 description: "Product and UX designer. Research, strategy and interface design."
 type: page
 ---

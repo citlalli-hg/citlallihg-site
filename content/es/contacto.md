@@ -1,5 +1,6 @@
 ---
 title: "Contacto"
+translationKey: "contact"
 description: "Escríbeme y cuéntame en qué estás trabajando."
 type: page
 ---
