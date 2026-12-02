@@ -1,5 +1,6 @@
 ---
 title: "Sobre mí"
+translationKey: "about"
 description: "Diseñadora de producto y UX. Investigación, estrategia y diseño de interfaces."
 type: page
 ---
