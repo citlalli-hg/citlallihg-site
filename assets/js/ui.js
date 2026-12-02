@@ -63,6 +63,26 @@
   }
 
   var bar = document.querySelector('[data-index-bar]');
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href]');
+    if (!link) return;
+
+    var isLanguage = link.classList.contains('lang-link') || link.closest('.menu-lang');
+    if (!isLanguage) return;
+
+    var lang = (link.getAttribute('hreflang') || '').slice(0, 2);
+    if (!lang) {
+      lang = link.getAttribute('href').indexOf('/en/') === 0 ? 'en' : 'es';
+    }
+
+    try {
+      localStorage.setItem('citlallihg-lang', lang);
+    } catch (error) {
+      /* almacenamiento no disponible */
+    }
+  });
+
   if (!bar) return;
 
   bar.hidden = false;

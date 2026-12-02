@@ -16,6 +16,7 @@
 {{ if eq .Language.Lang "es" }}{{ $es = . }}{{ end }}
 {{ end }}
 <link rel="alternate" hreflang="x-default" href="{{ $es.Permalink }}">
+{{ partial "lang-detect.html" . }}
 
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
