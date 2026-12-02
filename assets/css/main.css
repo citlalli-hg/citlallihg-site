@@ -7,7 +7,6 @@
   --surface-soft: #F2F5FA;
   --surface-chip: #E8EEF6;
   --surface-band: #2D235E;
-  --surface-hero: #FFC9DB;
 
   --ink: #1B1630;
   --heading: #2D235E;
@@ -57,7 +56,6 @@
     --surface-soft: #1B1830;
     --surface-chip: #242040;
     --surface-band: #0B0916;
-    --surface-hero: #1B1830;
 
     --ink: #EEEBF7;
     --heading: #EEEBF7;
@@ -416,22 +414,19 @@ body.menu-open { overflow: hidden; }
 .hero {
   position: relative;
   padding: var(--space-9) 0 var(--space-8);
-  background: var(--surface-hero);
+  background: linear-gradient(120deg, #E8CCFF 0%, #FFC9DB 55%, #D9CCFF 100%);
   overflow: hidden;
 }
 
-.hero::before {
-  content: "";
+.hero-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(620px circle at var(--hero-x, 50%) var(--hero-y, 40%), color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%);
-  opacity: 0;
-  transition: opacity 320ms ease;
+  background: linear-gradient(120deg, #E8CCFF 0%, #FFC9DB 55%, #D9CCFF 100%);
 }
 
-.hero:hover::before { opacity: 1; }
+.hero-bg canvas { display: block; width: 100%; height: 100%; }
 
 .hero-art__ring {
   stroke-dasharray: 1100;
@@ -462,7 +457,7 @@ body.menu-open { overflow: hidden; }
   width: min(21vw, 300px);
   height: auto;
   pointer-events: none;
-  --hero-art-line: color-mix(in srgb, var(--brand-indigo) 55%, var(--surface-hero));
+  --hero-art-line: color-mix(in srgb, var(--brand-indigo) 55%, #E8CCFF);
 }
 
 @media (prefers-color-scheme: dark) {
