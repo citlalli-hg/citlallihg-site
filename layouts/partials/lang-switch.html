@@ -1,0 +1,15 @@
+{{- $current := .Language.Lang -}}
+<div class="lang-switch" role="group" aria-label="{{ i18n "language_label" }}">
+  {{- range site.Languages }}
+  {{- $lang := .Lang }}
+  {{- $label := upper $lang }}
+  {{- if eq $lang $current }}
+  <span class="lang-switch__option is-active" aria-current="true" lang="{{ $lang }}">{{ $label }}</span>
+  {{- else }}
+  {{- $target := "" }}
+  {{- range $.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}
+  {{- if not $target }}{{ range site.Home.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}{{ end }}
+  <a class="lang-switch__option" href="{{ $target }}" hreflang="{{ .Locale }}" lang="{{ $lang }}">{{ $label }}</a>
+  {{- end }}
+  {{- end }}
+</div>

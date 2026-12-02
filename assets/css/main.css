@@ -224,19 +224,37 @@ a { color: inherit; }
   border-color: var(--accent);
 }
 
-.lang {
-  display: flex;
+.lang-switch {
+  display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding-left: var(--space-5);
-  border-left: 1px solid var(--line);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: transparent;
 }
 
-.lang-link { color: var(--muted); font-weight: 500; text-decoration: none; }
-.lang-link:hover { color: var(--accent-ink); }
+.lang-switch__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.lang-switch__option.is-active {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+
+.lang-switch__option:not(.is-active):hover { color: var(--accent-ink); }
 
 /* Menú móvil */
 .menu-toggle {
@@ -373,8 +391,7 @@ body.menu-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.menu-social a,
-.menu-lang a {
+.menu-social a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -382,8 +399,7 @@ body.menu-open { overflow: hidden; }
   text-decoration: none;
 }
 
-.menu-social a:hover,
-.menu-lang a:hover { color: var(--on-band); text-decoration: underline; text-underline-offset: 4px; }
+.menu-social a:hover { color: var(--on-band); text-decoration: underline; text-underline-offset: 4px; }
 
 .menu-lang {
   font-family: var(--font-mono);
@@ -391,6 +407,10 @@ body.menu-open { overflow: hidden; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+.menu-lang .lang-switch { border-color: rgba(255, 255, 255, 0.4); }
+.menu-lang .lang-switch__option { color: var(--on-band-muted); }
+.menu-lang .lang-switch__option.is-active { background: var(--on-band); color: var(--surface-band); }
 
 /* Hero */
 .hero {
@@ -1302,7 +1322,7 @@ body.menu-open { overflow: hidden; }
 
   .header-inner { gap: var(--space-4); padding-top: var(--space-3); padding-bottom: var(--space-3); min-height: 0; }
   .site-nav { display: none; }
-  .lang { margin-left: auto; padding-left: 0; border-left: 0; }
+  .lang-switch { margin-left: auto; }
   .menu-toggle { display: inline-flex; }
 
   .hero { padding: var(--space-8) 0 var(--space-7); }
