@@ -11,6 +11,10 @@
   </main>
   {{ partial "footer.html" . }}
   {{ if .IsPage }}{{ partial "lightbox.html" . }}{{ end }}
+  {{ with resources.Get "js/background.js" }}
+  {{ $bg := . | minify | fingerprint }}
+  <script src="{{ $bg.RelPermalink }}" integrity="{{ $bg.Data.Integrity }}" defer></script>
+  {{ end }}
   {{ with resources.Get "js/ui.js" }}
   {{ $js := . | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

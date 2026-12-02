@@ -178,16 +178,6 @@
     });
   }
 
-  var hero = document.querySelector('.hero');
-
-  if (hero && window.matchMedia('(pointer: fine)').matches) {
-    hero.addEventListener('pointermove', function (event) {
-      var rect = hero.getBoundingClientRect();
-      hero.style.setProperty('--hero-x', (((event.clientX - rect.left) / rect.width) * 100).toFixed(2) + '%');
-      hero.style.setProperty('--hero-y', (((event.clientY - rect.top) / rect.height) * 100).toFixed(2) + '%');
-    });
-  }
-
   var bar = document.querySelector('[data-index-bar]');
 
   document.addEventListener('click', function (event) {
