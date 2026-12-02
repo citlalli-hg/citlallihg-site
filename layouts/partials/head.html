@@ -17,6 +17,18 @@
 {{ end }}
 <link rel="alternate" hreflang="x-default" href="{{ $es.Permalink }}">
 {{ partial "lang-detect.html" . }}
+<script>
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('citlallihg-a11y') || '{}');
+    var d = document.documentElement;
+    if (s.text) d.classList.add('a11y-text');
+    if (s.links) d.classList.add('a11y-links');
+    if (s.reading) d.classList.add('a11y-reading');
+    if (s.motion) d.classList.add('a11y-motion');
+  } catch (error) {}
+})();
+</script>
 
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">

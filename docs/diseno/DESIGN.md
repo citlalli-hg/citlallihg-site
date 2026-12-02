@@ -145,6 +145,12 @@ Reglas:
 - `prefers-reduced-motion: reduce` desactiva las animaciones de entrada, el menú y la cortina inicial; el contenido se muestra completo.
 - Ninguna animación dura más de 1 s ni se repite sin control.
 
+### Preferencias del usuario
+
+- El menú y el pie abren un panel de accesibilidad con cuatro opciones: texto más grande (112.5 %), subrayado de enlaces, espaciado de lectura y reducción de movimiento.
+- Las preferencias se guardan en el navegador y se aplican antes del primer pintado.
+- «Reducir movimiento» también detiene el fondo animado del hero.
+
 ### Semántica
 
 - Un solo `h1` por página; jerarquía sin saltos.

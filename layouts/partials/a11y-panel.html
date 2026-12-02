@@ -1,0 +1,16 @@
+<dialog class="a11y-panel" id="a11y-panel" aria-labelledby="a11y-title">
+  <div class="a11y-inner">
+    <div class="a11y-head">
+      <h2 id="a11y-title">{{ i18n "a11y_title" }}</h2>
+      <button class="a11y-close" type="button" data-a11y-close>{{ i18n "a11y_close" }}</button>
+    </div>
+    <p class="a11y-intro">{{ i18n "a11y_intro" }}</p>
+    <div class="a11y-options" role="group" aria-label="{{ i18n "a11y_title" }}">
+      <button type="button" class="a11y-option" data-a11y-setting="text" aria-pressed="false">{{ i18n "a11y_text" }}</button>
+      <button type="button" class="a11y-option" data-a11y-setting="links" aria-pressed="false">{{ i18n "a11y_links" }}</button>
+      <button type="button" class="a11y-option" data-a11y-setting="reading" aria-pressed="false">{{ i18n "a11y_reading" }}</button>
+      <button type="button" class="a11y-option" data-a11y-setting="motion" aria-pressed="false">{{ i18n "a11y_motion" }}</button>
+    </div>
+    <button type="button" class="a11y-reset" data-a11y-reset>{{ i18n "a11y_reset" }}</button>
+  </div>
+</dialog>
