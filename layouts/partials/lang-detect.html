@@ -23,7 +23,13 @@
     if (preferred === current) return;
 
     var link = document.querySelector('link[rel="alternate"][hreflang^="' + preferred + '"]');
-    if (link && link.href) location.replace(link.href);
+    if (!link) return;
+
+    var path = new URL(link.getAttribute('href'), location.origin).pathname;
+    params.delete('lang');
+    var query = params.toString();
+
+    location.replace(path + (query ? '?' + query : '') + location.hash);
   } catch (error) {
     /* sin JavaScript o sin almacenamiento: se queda en el idioma servido */
   }
