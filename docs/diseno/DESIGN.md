@@ -79,3 +79,51 @@ Prompts listos:
 - *Cotización:* "Crea una cotización 16:9 con el sistema Citlallihg: portada en `surface-band` con lockup blanco y `display-lg`, una diapositiva por sección con `eyebrow` numerado, bloques `PriceBlock` contratables por separado, casos con `CaseCard` y `DocFooter` en cada diapositiva. Un solo acento carmesí por diapositiva."
 - *Auditoría:* "Crea un informe de auditoría UX en carta vertical con el sistema Citlallihg: hallazgos en `DataTable` con `Severity` y evidencia por fila, métricas de línea base en `Metric`, `DocFooter` en cada página."
 - *Caso de estudio:* "Crea un caso de estudio con el sistema Citlallihg: `StarBlock` + una `Metric` principal + chips de métodos."
+
+## 10. Accesibilidad
+
+Estos criterios vienen de la implementación del sitio y forman parte del sistema: no son una recomendación opcional.
+
+### Contraste
+
+Pares verificados con WCAG 2.2:
+
+| Par | Claro | Oscuro | Nivel |
+| --- | --- | --- | --- |
+| `ink` sobre `surface` | 17.4:1 | 15.9:1 | AAA |
+| `muted` sobre `surface` y `surface-soft` | 7.0:1 · 6.3:1 | 7.8:1 | AA |
+| `accent-ink` sobre `surface` y `surface-soft` | 6.6:1 · 5.9:1 | 7.5:1 | AA |
+| `accent` sobre `surface` | 4.7:1 | 5.9:1 | AA (solo ≥ 24 px o refuerzo) |
+| `on-band` sobre `surface-band` | 13.9:1 | 16.8:1 | AAA |
+| `on-band-accent` y `on-band-muted` sobre `surface-band` | 8.2:1 | 11.7:1 | AA |
+
+Reglas:
+
+- Para texto menor de 24 px usa `accent-ink`, nunca `accent`.
+- `accent` se reserva para cifras grandes, palabras sueltas y refuerzos.
+- El color nunca es el único portador de información: la severidad lleva palabra.
+
+### Foco
+
+- `:focus-visible` con contorno de 2 px y separación de 3 px.
+- Sobre `surface` y `surface-soft`, el contorno va en `accent`.
+- Sobre `surface-band`, va en `on-band`: el carmesí sobre índigo solo alcanza 2.9:1.
+- Nunca `outline: none` sin sustituto.
+
+### Objetivos táctiles
+
+- Mínimo 44 × 44 px en enlaces, botones, filtros y controles.
+- Separación mínima de 8 px entre objetivos contiguos.
+
+### Movimiento
+
+- `prefers-reduced-motion: reduce` desactiva las animaciones de entrada, el menú y la cortina inicial; el contenido se muestra completo.
+- Ninguna animación dura más de 1 s ni se repite sin control.
+
+### Semántica
+
+- Un solo `h1` por página; jerarquía sin saltos.
+- Imágenes con `alt`; decorativas con `alt=""`.
+- Enlaces con texto que describe el destino; "leer más" no.
+- Formularios con `label` visible.
+- Idioma declarado en `html` y en cada alternativa traducida.
