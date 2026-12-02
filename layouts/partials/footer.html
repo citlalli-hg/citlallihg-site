@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">citlallihg<span class="brand-dot" aria-hidden="true">.</span></p>
+      <p class="footer-tagline">{{ i18n "footer_tagline" }}</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="mailto:{{ site.Params.contactEmail }}" data-umami-event="email">{{ site.Params.contactEmail }}</a></li>
+      <li><a href="{{ site.Params.behance }}" data-umami-event="outbound-behance">Behance</a></li>
+      <li><a href="{{ site.Params.medium }}" data-umami-event="outbound-medium">Medium</a></li>
+      <li><a href="{{ site.Params.linkedin }}" data-umami-event="outbound-linkedin">LinkedIn</a></li>
+    </ul>
+    <p class="footer-note">© {{ now.Year }} {{ site.Params.author }}</p>
+  </div>
+</footer>

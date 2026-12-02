@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="notfound">
+  <div class="wrap">
+    <p class="eyebrow">404</p>
+    <h1>{{ i18n "notfound_title" }}</h1>
+    <p class="lede">{{ i18n "notfound_text" }}</p>
+    <a class="btn" href="{{ site.Home.RelPermalink }}">{{ i18n "home_link" }}</a>
+  </div>
+</section>
+{{ end }}

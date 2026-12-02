@@ -1,0 +1,84 @@
+baseURL = "https://citlallihg.com/"
+title = "Citlallihg"
+defaultContentLanguage = "es"
+defaultContentLanguageInSubdir = false
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+publishDir = "public"
+summaryLength = 30
+timeZone = "America/Mexico_City"
+
+[languages]
+  [languages.es]
+    label = "Español"
+    locale = "es-MX"
+    contentDir = "content/es"
+    weight = 1
+    title = "Citlallihg · Diseño con sentido"
+    [languages.es.params]
+      description = "Citlalli Hernández, diseñadora de producto y UX. Escritos sobre investigación, estrategia y diseño de interfaces."
+      writingSection = "escritos"
+      writingLabel = "Escritos"
+      caseSection = "casos"
+      contactEmail = "hola@citlallihg.com"
+    [[languages.es.menus.main]]
+      name = "Casos"
+      url = "/casos/"
+      weight = 5
+    [[languages.es.menus.main]]
+      name = "Escritos"
+      url = "/escritos/"
+      weight = 10
+    [[languages.es.menus.main]]
+      name = "Sobre mí"
+      url = "/sobre-mi/"
+      weight = 20
+    [[languages.es.menus.main]]
+      name = "Contacto"
+      url = "/contacto/"
+      weight = 30
+
+  [languages.en]
+    label = "English"
+    locale = "en-US"
+    contentDir = "content/en"
+    weight = 2
+    title = "Citlallihg · Design that makes sense"
+    [languages.en.params]
+      description = "Citlalli Hernández, product and UX designer. Writing about research, strategy and interface design."
+      writingSection = "writing"
+      writingLabel = "Writing"
+      caseSection = "work"
+      contactEmail = "hola@citlallihg.com"
+    [[languages.en.menus.main]]
+      name = "Work"
+      url = "/en/work/"
+      weight = 5
+    [[languages.en.menus.main]]
+      name = "Writing"
+      url = "/en/writing/"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "About"
+      url = "/en/about/"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "Contact"
+      url = "/en/contact/"
+      weight = 30
+
+[taxonomies]
+  tema = "temas"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[params]
+  author = "Citlalli Hernández"
+  behance = "https://www.behance.net/citlallihg"
+  medium = "https://medium.com/@citlallihg"
+  linkedin = "https://www.linkedin.com/in/citlallihg"
+  umamiScript = "https://cloud.umami.is/script.js"
+  umamiId = ""
+  umamiDomains = "citlallihg.com"

@@ -1,0 +1,10 @@
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+.wrangler/
+
+public/
+resources/
+.hugo_build.lock
+

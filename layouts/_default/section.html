@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ $pages := .Pages.ByDate.Reverse }}
+{{ $scratch := newScratch }}
+{{ range $pages }}{{ range .Params.temas }}{{ $scratch.Add . 1 }}{{ end }}{{ end }}
+
+<header class="wrap">
+  <div class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</header>
+
+<div class="wrap list">
+  <div class="index-bar" data-index-bar hidden>
+    <div class="filters" role="group" aria-label="{{ i18n "filter_label" }}">
+      <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">{{ i18n "filter_all" }}</button>
+      {{ range $topic, $count := $scratch.Values }}
+      <button class="filter" type="button" data-filter="{{ $topic }}" aria-pressed="false">{{ $topic }} <span>{{ $count }}</span></button>
+      {{ end }}
+    </div>
+    <div class="search">
+      <label class="sr-only" for="writing-search">{{ i18n "search_label" }}</label>
+      <input id="writing-search" type="search" data-search-input placeholder="{{ i18n "search_placeholder" }}" autocomplete="off">
+    </div>
+  </div>
+
+  <p class="index-count"><span data-count>{{ len $pages }}</span> {{ i18n "posts_count" }}</p>
+
+  {{ range $i, $p := $pages }}
+  <article class="row" data-entry data-topics="{{ delimit $p.Params.temas "|" }}" data-search="{{ $p.Title }} {{ $p.Description }}">
+    <a class="row-link" href="{{ $p.RelPermalink }}">
+      <span class="row-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+      <div class="row-body">
+        <p class="row-meta">{{ with $p.Params.temas }}{{ delimit . " · " }} · {{ end }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_medium" }}</time> · {{ $p.ReadingTime }} {{ i18n "min_read" }}</p>
+        <h2 class="row-title">{{ $p.Title }}</h2>
+        <p class="row-summary">{{ $p.Description }}</p>
+      </div>
+      <span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+  </article>
+  {{ end }}
+
+  <p class="empty" data-empty hidden>{{ i18n "no_results" }}</p>
+</div>
+{{ end }}

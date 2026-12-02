@@ -1,0 +1,60 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
+<title>{{ $title }}</title>
+{{ $desc := or .Description site.Params.description }}
+<meta name="description" content="{{ $desc }}">
+{{ if hugo.IsProduction }}
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+{{ else }}
+<meta name="robots" content="noindex,nofollow">
+{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{ $es := . }}
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ if eq .Language.Lang "es" }}{{ $es = . }}{{ end }}
+{{ end }}
+<link rel="alternate" hreflang="x-default" href="{{ $es.Permalink }}">
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ $og := "img/og.jpg" | absURL }}
+{{ with .Params.cover }}
+  {{ with resources.Get (printf "img/escritos/%s" .) }}
+    {{ $img := .Fill "1200x630 Center jpg q85" }}
+    {{ $og = $img.Permalink }}
+  {{ end }}
+{{ end }}
+<meta property="og:image" content="{{ $og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141029" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+<link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+<link rel="me" href="{{ site.Params.behance }}">
+<link rel="me" href="{{ site.Params.medium }}">
+<link rel="me" href="{{ site.Params.linkedin }}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{ partial "schema.html" . }}
+
+{{ if hugo.IsProduction }}
+{{ with site.Params.umamiId }}
+<script defer src="{{ site.Params.umamiScript }}" data-website-id="{{ . }}" data-domains="{{ site.Params.umamiDomains }}" data-do-not-track="true"></script>
+{{ end }}
+{{ end }}

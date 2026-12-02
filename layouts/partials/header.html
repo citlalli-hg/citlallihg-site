@@ -1,0 +1,63 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
+      {{ partial "mark.html" (dict "variant" "header") }}
+      <span class="brand-name">citlallihg</span>
+    </a>
+    <nav class="site-nav" aria-label="{{ i18n "nav_label" }}">
+      {{ range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+    <div class="lang">
+      {{ if .IsTranslated }}
+        {{ range .Translations }}
+        <a class="lang-link" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
+        {{ end }}
+      {{ else }}
+        {{ $other := false }}
+        {{ range site.Home.AllTranslations }}{{ if ne .Language.Lang site.Language.Lang }}{{ $other = . }}{{ end }}{{ end }}
+        {{ with $other }}<a class="lang-link" href="{{ .RelPermalink }}">{{ .Language.Label }}</a>{{ end }}
+      {{ end }}
+    </div>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
+      {{ i18n "menu" }}
+    </button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="site-menu" hidden>
+  <div class="menu-inner wrap">
+    <div class="menu-head">
+      <span class="menu-brand">citlallihg<span class="brand-dot" aria-hidden="true">.</span></span>
+      <button class="menu-close" type="button" data-menu-close>
+        {{ i18n "close" }} <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <nav class="menu-links" aria-label="{{ i18n "menu_label" }}">
+      {{ range $i, $m := site.Menus.main }}
+      <a href="{{ $m.URL }}" style="--i: {{ $i }}">
+        <span class="menu-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>{{ $m.Name }}
+      </a>
+      {{ end }}
+    </nav>
+    <div class="menu-foot">
+      <ul class="menu-social">
+        <li><a href="{{ site.Params.behance }}">Behance</a></li>
+        <li><a href="{{ site.Params.medium }}">Medium</a></li>
+        <li><a href="{{ site.Params.linkedin }}">LinkedIn</a></li>
+      </ul>
+      <div class="menu-lang">
+        {{ if .IsTranslated }}
+          {{ range .Translations }}
+          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
+          {{ end }}
+        {{ else }}
+          {{ $other := false }}
+          {{ range site.Home.AllTranslations }}{{ if ne .Language.Lang site.Language.Lang }}{{ $other = . }}{{ end }}{{ end }}
+          {{ with $other }}<a href="{{ .RelPermalink }}">{{ .Language.Label }}</a>{{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</div>

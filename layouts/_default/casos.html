@@ -1,0 +1,24 @@
+{{ define "main" }}
+<header class="wrap">
+  <div class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</header>
+<div class="wrap list">
+  {{ range $i, $p := .Pages.ByWeight }}
+  <article class="row">
+    <a class="row-link" href="{{ $p.RelPermalink }}">
+      <span class="row-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+      <div class="row-body">
+        <p class="row-meta">{{ $p.Params.role }} · {{ $p.Params.year }}</p>
+        <h2 class="row-title">{{ $p.Title }}</h2>
+        <p class="row-summary">{{ $p.Description }}</p>
+        <p class="row-meta"><span class="row-result">{{ $p.Params.result }}</span> · {{ $p.Params.result_label }}</p>
+      </div>
+      <span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+  </article>
+  {{ end }}
+</div>
+{{ end }}

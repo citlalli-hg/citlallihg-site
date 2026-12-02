@@ -1,0 +1,11 @@
+{{- $variant := .variant | default "header" -}}
+<svg class="mark mark--{{ $variant }}" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch-{{ $variant }}" width="9" height="9" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="var(--bg)" stroke-width="2.5" />
+    </pattern>
+  </defs>
+  <circle class="mark__ring" cx="160" cy="200" r="140" fill="none" stroke="var(--accent)" stroke-width="44" />
+  <circle class="mark__disc" cx="245" cy="200" r="122" fill="var(--heading)" />
+  <circle class="mark__hatch" cx="245" cy="200" r="122" fill="url(#hatch-{{ $variant }})" opacity="0.18" />
+</svg>

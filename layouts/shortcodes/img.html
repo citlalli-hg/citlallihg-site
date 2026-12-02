@@ -1,0 +1,10 @@
+{{ $src := .Get "src" }}
+{{ $alt := .Get "alt" | default "" }}
+{{ with resources.Get (printf "img/escritos/%s" $src) }}
+  {{ $large := .Resize "1024x webp q82" }}
+  {{ $small := .Resize "720x webp q82" }}
+  <figure class="figure">
+    <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 720w, {{ $large.RelPermalink }} 1024w" sizes="(max-width: 760px) 100vw, 672px" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+    {{ with $.Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+{{ end }}

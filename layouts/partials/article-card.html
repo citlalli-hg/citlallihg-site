@@ -1,0 +1,10 @@
+<article class="entry">
+  <a class="entry-link" href="{{ .RelPermalink }}">
+    <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+    <div class="entry-body">
+      <h3 class="entry-title">{{ .Title }}</h3>
+      <p class="entry-summary">{{ if .Description }}{{ .Description }}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}</p>
+      <p class="entry-meta">{{ .ReadingTime }} {{ i18n "min_read" }}</p>
+    </div>
+  </a>
+</article>

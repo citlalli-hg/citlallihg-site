@@ -1,0 +1,27 @@
+{{ define "main" }}
+<article class="article">
+  <div class="wrap article-wrap">
+    <header class="article-head">
+      {{ with .Params.temas }}<p class="eyebrow">{{ delimit . " · " }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      <p class="byline">
+        <span>{{ i18n "by" }} {{ site.Params.author }}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        <span aria-hidden="true">·</span>
+        <span>{{ .ReadingTime }} {{ i18n "min_read" }}</span>
+      </p>
+    </header>
+    {{ with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
+    {{ if .Params.demo }}<p class="notice">{{ i18n "demo_notice" }}</p>{{ end }}
+    <div class="prose">{{ .Content }}</div>
+    <p class="endmark">{{ partial "mark.html" (dict "variant" "end") }}</p>
+    {{ with .Params.medium }}<p class="article-note"><a href="{{ . }}" rel="noopener" data-umami-event="outbound-medium">{{ i18n "published_note" }}</a></p>{{ end }}
+    <footer class="article-foot">
+      {{ with site.GetPage (printf "/%s" site.Params.writingSection) }}
+      <a class="back" href="{{ .RelPermalink }}">← {{ i18n "back_to_writing" }}</a>
+      {{ end }}
+    </footer>
+  </div>
+</article>
+{{ end }}

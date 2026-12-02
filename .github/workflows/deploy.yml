@@ -1,0 +1,111 @@
+name: Publicar el sitio
+
+on:
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+    inputs:
+      destino:
+        description: "Dónde publicar"
+        type: choice
+        options: [staging, produccion]
+        default: staging
+      diagnostico:
+        description: "Solo comprobar credenciales, sin publicar"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  deployments: write
+  pull-requests: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v5
+
+      - name: Verificar traducciones
+        run: node scripts/check-traduccion.mjs
+
+      - name: Instalar Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.170.1"
+
+      - name: Elegir destino
+        id: destino
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            RAMA="${{ github.ref_name }}"
+          else
+            RAMA="${{ inputs.destino == 'produccion' && 'main' || 'staging' }}"
+          fi
+          echo "rama=$RAMA" >> "$GITHUB_OUTPUT"
+          echo "Destino: $RAMA"
+
+      - name: Comprobar que viene de un pull request
+        if: github.event_name == 'push' && github.event.created != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          count=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '[.[] | select(.merged_at != null)] | length')
+          echo "PRs fusionados asociados al commit: $count"
+          if [ "$count" -eq 0 ]; then
+            echo "::error title=Publicación bloqueada::El commit no viene de un pull request fusionado. Abre un PR a ${{ github.ref_name }} antes de publicar."
+            exit 1
+          fi
+
+      - name: Construir el sitio
+        run: hugo --minify --gc --environment ${{ steps.destino.outputs.rama == 'main' && 'production' || 'staging' }}
+
+      - name: Verificar el build
+        run: node scripts/check-build.mjs ${{ steps.destino.outputs.rama == 'main' && '--index' || '' }}
+
+      - name: Avisar si falta el token
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: |
+          echo "::notice title=Publicación omitida::Falta el secreto CLOUDFLARE_API_TOKEN."
+          echo "Añádelo una vez con: gh secret set CLOUDFLARE_API_TOKEN -R ${{ github.repository }}"
+
+      - name: Comprobar credenciales
+        if: inputs.diagnostico
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          echo "longitud del token: ${#T}"
+          echo "--- verify ---"
+          curl -sS -o /tmp/verify.json -w "HTTP %{http_code}\n" -H "Authorization: Bearer $T" https://api.cloudflare.com/client/v4/user/tokens/verify
+          cat /tmp/verify.json; echo
+          echo "--- cuentas visibles ---"
+          curl -sS -o /tmp/acc.json -w "HTTP %{http_code}\n" -H "Authorization: Bearer $T" https://api.cloudflare.com/client/v4/accounts
+          head -c 600 /tmp/acc.json; echo
+          echo "--- proyecto citlallihg ---"
+          curl -sS -o /tmp/proj.json -w "HTTP %{http_code}\n" -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/${{ secrets.CLOUDFLARE_ACCOUNT_ID }}/pages/projects/citlallihg"
+          head -c 400 /tmp/proj.json
+
+      - name: Publicar
+        id: publicar
+        if: env.CLOUDFLARE_API_TOKEN != '' && !inputs.diagnostico
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy public --project-name citlallihg --branch ${{ steps.destino.outputs.rama }}
+
+      - name: Resumen
+        if: steps.publicar.outputs.deployment-url != ''
+        run: |
+          echo "### Destino: ${{ steps.destino.outputs.rama }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ steps.publicar.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"

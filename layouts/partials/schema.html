@@ -1,0 +1,64 @@
+{{ $og := "img/og.jpg" | absURL }}
+{{ with .Params.cover }}
+  {{ with resources.Get (printf "img/escritos/%s" .) }}
+    {{ $og = (.Fill "1200x630 Center jpg q85").Permalink }}
+  {{ end }}
+{{ end }}
+
+{{ if eq .Layout "caso" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": {{ .Title | jsonify | safeJS }},
+  "description": {{ (or .Description site.Params.description) | jsonify | safeJS }},
+  "url": {{ .Permalink | jsonify | safeJS }},
+  "inLanguage": "{{ site.Language.Locale }}",
+  "creator": {
+    "@type": "Person",
+    "name": "Citlalli Hernández",
+    "url": "https://citlallihg.com/sobre-mi/"
+  },
+  "about": {{ .Params.tags | jsonify | safeJS }}
+}
+</script>
+{{ else if .IsPage }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ .Title | jsonify | safeJS }},
+  "description": {{ (or .Description site.Params.description) | jsonify | safeJS }},
+  "datePublished": "{{ .Date.Format "2006-01-02" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}",
+  "inLanguage": "{{ site.Language.Locale }}",
+  "author": {
+    "@type": "Person",
+    "name": "Citlalli Hernández",
+    "url": "https://citlallihg.com/sobre-mi/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Citlalli Hernández"
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": {{ .Permalink | jsonify | safeJS }} },
+  "image": {{ $og | jsonify | safeJS }},
+  "keywords": {{ .Params.temas | jsonify | safeJS }}
+}
+</script>
+{{ else }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Citlalli Hernández",
+  "url": "https://citlallihg.com/",
+  "jobTitle": "Product and UX designer",
+  "sameAs": [
+    {{ site.Params.behance | jsonify | safeJS }},
+    {{ site.Params.medium | jsonify | safeJS }},
+    {{ site.Params.linkedin | jsonify | safeJS }}
+  ]
+}
+</script>
+{{ end }}

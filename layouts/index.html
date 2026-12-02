@@ -1,0 +1,88 @@
+{{ define "main" }}
+{{ partial "intro.html" . }}
+<section class="hero">
+  {{ partial "background.html" . }}
+  <div class="hero-mark" aria-hidden="true">{{ partial "mark.html" (dict "variant" "hero") }}</div>
+  <div class="wrap hero-inner">
+    <div class="hero-meta">
+      <p class="eyebrow">{{ .Params.eyebrow }}</p>
+      <p class="hero-date">{{ now | time.Format ":date_medium" }}</p>
+    </div>
+    <h1 class="hero-title">{{ .Params.hero }}</h1>
+    <p class="lede hero-lede">{{ .Params.lede }}</p>
+    {{ with .Params.intro }}<p class="intro">{{ . }}</p>{{ end }}
+    <div class="actions">
+      {{ with site.GetPage (printf "/%s" site.Params.writingSection) }}
+      <a class="btn" href="{{ .RelPermalink }}">{{ i18n "read_writing" }}</a>
+      {{ end }}
+      <a class="btn btn-ghost" href="mailto:{{ site.Params.contactEmail }}" data-umami-event="email">{{ i18n "email_label" }}</a>
+    </div>
+  </div>
+</section>
+
+{{ $posts := sort (where site.RegularPages "Section" site.Params.writingSection) "Date" "desc" }}
+{{ with $posts }}
+  {{ $featured := index . 0 }}
+  <section class="feature">
+    <div class="wrap feature-grid">
+      <div class="feature-text">
+        <p class="label">{{ i18n "featured" }}</p>
+        <p class="feature-kicker">{{ with $featured.Params.temas }}{{ delimit . " · " }} · {{ end }}<time datetime="{{ $featured.Date.Format "2006-01-02" }}">{{ $featured.Date | time.Format ":date_medium" }}</time></p>
+        <h2 class="feature-title"><a href="{{ $featured.RelPermalink }}">{{ $featured.Title }}</a></h2>
+        <p class="feature-standfirst">{{ $featured.Description }}</p>
+        <a class="feature-link" href="{{ $featured.RelPermalink }}">{{ i18n "read_piece" }} →</a>
+      </div>
+      {{ with $featured.Params.cover }}
+        {{ with resources.Get (printf "img/escritos/%s" .) }}
+        {{ $img := .Resize "1200x webp q82" }}
+        <figure class="feature-media">
+          <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $featured.Title }}" loading="lazy" decoding="async">
+        </figure>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+
+  {{ $rest := first 3 (after 1 $posts) }}
+  {{ if $rest }}
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 class="label">{{ i18n "more_writing" }}</h2>
+        {{ with site.GetPage (printf "/%s" site.Params.writingSection) }}
+        <a class="label-link" href="{{ .RelPermalink }}">{{ i18n "all_writing" }} →</a>
+        {{ end }}
+      </div>
+      {{ range $rest }}{{ partial "article-card.html" . }}{{ end }}
+    </div>
+  </section>
+  {{ end }}
+{{ else }}
+  <section class="block"><div class="wrap"><p class="empty">{{ i18n "empty_writing" }}</p></div></section>
+{{ end }}
+
+{{ with site.GetPage (printf "/%s" site.Params.caseSection) }}
+{{ $cases := first 3 .Pages }}
+{{ if $cases }}
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <h2 class="label">{{ i18n "cases" }}</h2>
+      <a class="label-link" href="{{ .RelPermalink }}">{{ i18n "all_cases" }} →</a>
+    </div>
+    {{ range $cases }}{{ partial "case-card.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
+
+<section class="contact-band">
+  <div class="wrap contact-inner">
+    <div>
+      <h2>{{ i18n "contact_title" }}</h2>
+      <p>{{ i18n "contact_lede" }}</p>
+    </div>
+    <a class="btn" href="mailto:{{ site.Params.contactEmail }}" data-umami-event="email">{{ i18n "email_label" }}</a>
+  </div>
+</section>
+{{ end }}

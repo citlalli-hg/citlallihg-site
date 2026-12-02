@@ -1,0 +1,41 @@
+{{ define "main" }}
+<article class="case">
+  <div class="wrap case-wrap">
+    <header class="case-head">
+      <p class="eyebrow">{{ i18n "case_label" }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="byline">
+        <span>{{ .Params.role }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ .Params.year }}</span>
+      </p>
+      {{ with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
+    </header>
+
+    <div class="case-grid">
+      <aside class="case-facts">
+        <dl>
+          <dt>{{ i18n "case_methods" }}</dt>
+          <dd>{{ delimit .Params.tags ", " }}</dd>
+        </dl>
+        {{ with .Params.behance }}
+        <a class="case-link" href="{{ . }}" target="_blank" rel="noopener" data-umami-event="outbound-behance">{{ i18n "case_behance" }} ↗</a>
+        {{ end }}
+      </aside>
+      <div class="prose case-prose">{{ .Content }}</div>
+    </div>
+
+    <div class="case-result">
+      <b>{{ .Params.result }}</b>
+      <span>{{ .Params.result_label }}</span>
+      <p>{{ .Params.result_detail }}</p>
+    </div>
+
+    <footer class="case-foot">
+      {{ with site.GetPage (printf "/%s" site.Params.caseSection) }}
+      <a class="back" href="{{ .RelPermalink }}">← {{ i18n "back_to_cases" }}</a>
+      {{ end }}
+    </footer>
+  </div>
+</article>
+{{ end }}

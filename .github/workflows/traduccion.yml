@@ -1,0 +1,19 @@
+name: Verificar traducciones
+
+on:
+  pull_request:
+    branches: [staging, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v5
+
+      - name: Comprobar los pares ES/EN
+        run: node scripts/check-traduccion.mjs
