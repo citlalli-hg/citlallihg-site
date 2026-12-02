@@ -1,6 +1,6 @@
 # Publicación del sitio nuevo a producción
 
-Guía para un agente que retome el proceso. **No ejecutes la publicación hasta recibir la orden explícita de Citlalli.** Mientras tanto, el sitio nuevo vive en staging y producción sigue con el sitio anterior.
+Guía para un agente que retome el proceso. **Publicado el 2 de diciembre de 2026.** El sitio nuevo está en https://citlallihg.com y staging sigue disponible para revisión. Esta guía se conserva para futuras publicaciones y para el rollback.
 
 ## Contexto
 
@@ -8,7 +8,7 @@ Guía para un agente que retome el proceso. **No ejecutes la publicación hasta 
 | --- | --- |
 | Repositorio | `citlalli-hg/citlallihg-site` (público) |
 | Sitio nuevo | `staging` → https://staging.citlallihg.pages.dev |
-| Producción actual | `main` → https://citlallihg.com (sitio anterior) |
+| Producción | `main` → https://citlallihg.com (sitio nuevo, publicado el 2 de diciembre de 2026) |
 | Despliegue | Cloudflare Pages, proyecto `citlallihg`, cuenta `b2c8ce1106f1b5c3b35488e97bbcabb1` |
 | Hugo | 0.170.1 (lo instala el workflow) |
 | Checks obligatorios | `check` (traducciones) y `revisar` (build + vista previa) |
