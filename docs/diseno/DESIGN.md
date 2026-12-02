@@ -13,13 +13,13 @@ Editorial, claro y estructurado. Fondo blanco o lavanda muy suave, títulos índ
 | `brand-indigo` | `#2D235E` | `#2D235E` | Logo, bandas, portadas |
 | `brand-crimson` | `#E01D47` | `#E01D47` | Acento escaso |
 | `surface` | `#FFFFFF` | `#121020` | Fondo de página |
-| `surface-soft` | `#D9E1EC` | `#1B1830` | Paneles y tarjetas |
-| `surface-chip` | `#CFD9E8` | `#242040` | Chips, hover |
+| `surface-soft` | `#F2F5FA` | `#1B1830` | Paneles y tarjetas |
+| `surface-chip` | `#E8EEF6` | `#242040` | Chips, hover |
 | `surface-band` | `#2D235E` | `#0B0916` | Bandas y métricas |
 | `ink` | `#1B1630` | `#EEEBF7` | Cuerpo |
 | `heading` | `#2D235E` | `#EEEBF7` | Títulos |
 | `muted` | `#5B5670` | `#A9A3C0` | Secundario |
-| `line` | `#DCE2EC` | `#2D2944` | Divisores |
+| `line` | `#E3E8F1` | `#2D2944` | Divisores |
 | `accent` | `#E01D47` | `#FF4F6E` | Palabra o cifra ≥ 24 px, foco |
 | `accent-ink` | `#B8123B` | `#FF7A92` | Etiquetas pequeñas |
 | `accent-fill` / `on-accent` | `#E01D47` / `#FFFFFF` | igual | Pastilla o botón comercial |
@@ -88,7 +88,7 @@ Plano. Superficies (`surface` → `surface-soft` → `surface-band`) y espacio c
 
 ## 9. Guía para agentes
 
-Referencia rápida: fondo `#FFFFFF`, panel `#D9E1EC`, títulos `#2D235E`, cuerpo `#1B1630`, secundario `#5B5670`, acento `#E01D47` (texto pequeño `#B8123B`), banda `#2D235E` con texto blanco y etiquetas `#FDB3C5`. Display Bricolage Grotesque 800, cuerpo Instrument Sans 400, etiquetas JetBrains Mono 500 en mayúsculas.
+Referencia rápida: fondo `#FFFFFF`, panel `#F2F5FA`, títulos `#2D235E`, cuerpo `#1B1630`, secundario `#5B5670`, acento `#E01D47` (texto pequeño `#B8123B`), banda `#2D235E` con texto blanco y etiquetas `#FDB3C5`. Display Bricolage Grotesque 800, cuerpo Instrument Sans 400, etiquetas JetBrains Mono 500 en mayúsculas.
 
 Prompts listos:
 
@@ -107,8 +107,8 @@ Pares verificados con WCAG 2.2:
 | Par | Claro | Oscuro | Nivel |
 | --- | --- | --- | --- |
 | `ink` sobre `surface` | 17.4:1 | 15.9:1 | AAA |
-| `muted` sobre `surface` y `surface-soft` | 7.0:1 · 5.3:1 | 7.8:1 | AA |
-| `accent-ink` sobre `surface` y `surface-soft` | 6.6:1 · 5.0:1 | 7.5:1 | AA |
+| `muted` sobre `surface` y `surface-soft` | 7.0:1 · 6.4:1 | 7.8:1 | AA |
+| `accent-ink` sobre `surface` y `surface-soft` | 6.6:1 · 6.0:1 | 7.5:1 | AA |
 | `accent` sobre `surface` | 4.7:1 | 5.9:1 | AA (solo ≥ 24 px o refuerzo) |
 | `on-band` sobre `surface-band` | 13.9:1 | 16.8:1 | AAA |
 | `on-band-accent` y `on-band-muted` sobre `surface-band` | 8.2:1 | 11.7:1 | AA |
