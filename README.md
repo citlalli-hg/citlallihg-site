@@ -1,6 +1,6 @@
 # citlallihg.com
 
-Código del sitio de **Citlallihg**: HTML, CSS y JavaScript estáticos, sin build ni dependencias. Se publica en **Cloudflare Pages**, proyecto `citlallihg`.
+Código del sitio de **Citlallihg**: HTML, CSS y JavaScript estáticos generados con **Hugo**, sin dependencias de Node para construir. Se publica en **Cloudflare Pages**, proyecto `citlallihg`.
 
 Este repositorio es la **fuente de verdad** del sitio. Nació el 30 de noviembre de 2026, cuando el sitio se publicaba mediante cargas directas de un zip, sin repositorio: se reconstruyó a partir del deployment en vivo y se verificó que fuera idéntico byte a byte (salvo la ofuscación de correo que aplica Cloudflare al servirlo).
 
@@ -8,22 +8,25 @@ Este repositorio es la **fuente de verdad** del sitio. Nació el 30 de noviembre
 
 ```
 hugo.toml               configuración: dos idiomas, menús, taxonomías
-content/es/             contenido en español
-content/en/             contenido en inglés
-layouts/                plantillas (home, escritos, artículo, páginas)
+content/es/             contenido en español: escritos, casos, páginas
+content/en/             contenido en inglés: writing, work, pages
+layouts/                plantillas (home, escritos, artículo, casos, páginas)
 assets/css/main.css     estilos; se compilan y fingerprintan
-static/                 favicon, logo, og, _headers
+assets/js/ui.js         menú, filtros, idioma y visor de imágenes
+static/                 favicon, marca oficial, og, _headers
+static/img/marca/       SVG del monograma: indigo, white, small, ink, gradient
 i18n/                   textos de interfaz por idioma
+scripts/                verificadores de traducción y de build
 public/                 generado por Hugo; no se versiona
-.github/workflows/      publicación automática
-docs/                   brief, concepto, idioma, SEO y analítica
+.github/workflows/      publicación automática y revisión por pull request
+docs/                   idioma, diseño, SEO y analítica
 PROCESO.md              reglas y flujo de trabajo
 README.md
 ```
 
 ## Cómo se publica
 
-Hay dos entornos. El proceso completo está en [PROCESO.md](PROCESO.md).
+Hay dos entornos. El proceso completo está en [PROCESO.md](PROCESO.md) y la guía de publicación paso a paso en [docs/publicacion.md](docs/publicacion.md).
 
 | Rama | Entorno | URL |
 |---|---|---|
@@ -69,6 +72,23 @@ El sitio es bilingüe por defecto: ninguna pieza se publica en un solo idioma.
 - El inglés pasa por el pipeline de [docs/idioma](docs/idioma/README.md): glosario, edición nativa y verificación.
 - El CI ejecuta `node scripts/check-traduccion.mjs` antes de construir. Si falta el par, no coinciden las secciones o quedan residuos de español, no se publica.
 - Los pull requests usan la plantilla con el checklist de traducción.
+- **Detección de idioma:** al entrar, si el navegador no está en español y no hay preferencia guardada, se redirige a la versión equivalente en /en/; y al revés. La elección manual en el selector se guarda y manda sobre la detección.
+- Para forzar un idioma: ?lang=es, ?lang=en; para volver a la detección automática: ?lang=auto.
+
+## Contenido
+
+- **Escritos**: artículos en `content/es/escritos` y `content/en/writing`, con portada, temas y traducción emparejada.
+- **Casos**: tres casos de producto en `content/es/casos` y `content/en/work`, con rol, métodos, resultado y enlace a Behance.
+- **Páginas**: inicio, sobre mí, contacto y 404, en los dos idiomas.
+
+## Sistema de diseño
+
+El sitio sigue [docs/diseno/DESIGN.md](docs/diseno/DESIGN.md):
+
+- **Tipografía**: Bricolage Grotesque para display, títulos y cifras; Instrument Sans para cuerpo; JetBrains Mono para etiquetas.
+- **Color**: tokens claros y oscuros, un solo acento carmesí y bandas índigo para aperturas y contacto.
+- **Marca**: los SVG oficiales viven en `static/img/marca/`; el header y el cierre usan la variante pequeña y cambian a blanco en tema oscuro.
+- **Interacción**: visor de imágenes a pantalla completa, menú móvil, filtros del índice y detección de idioma del navegador.
 
 ## Revisión
 
@@ -92,6 +112,9 @@ node scripts/check-traduccion.mjs
 ```
 
 ## Historial
+
+- **2 dic 2026** — El sitio adopta el sistema de diseño: Bricolage Grotesque, Instrument Sans y JetBrains Mono; tokens de color claros y oscuros; logos oficiales en `static/img/marca/`; visor de imágenes; detección de idioma del navegador; ajustes de chips y botones.
+- **1 dic 2026** — Reconstrucción del sitio en Hugo: dos idiomas, escritos, casos, SEO, analítica, revisión por pull request y despliegue a staging.
 
 - **30 nov 2026** — Se elimina la cinta de aviso en las dos versiones del sitio:
   - `index.html`: `<p class="status">Sitio en construcción</p>`

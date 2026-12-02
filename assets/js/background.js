@@ -119,9 +119,7 @@ void main() {
 
   col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.012;
 
-  float fadeTop = smoothstep(0.0, 0.16, uv.y);
-  float fadeY = 1.0 - smoothstep(0.62, 0.98, uv.y);
-  float alpha = fadeTop * fadeY;
+  float alpha = 1.0;
 
   gl_FragColor = vec4(col, alpha);
 }
@@ -225,7 +223,7 @@ void main() {
   }
 
   function update() {
-    if (motionQuery.matches) {
+    if (motionQuery.matches || document.documentElement.classList.contains('a11y-motion')) {
       stopLoop();
       hoverTarget = 0;
       hover = 0;
@@ -258,6 +256,8 @@ void main() {
       update();
     }, { threshold: 0.01 }).observe(hero);
   }
+
+  document.addEventListener('a11y-motion', update);
 
   document.addEventListener('visibilitychange', update);
 

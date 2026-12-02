@@ -13,7 +13,7 @@
 - [ ] `node scripts/check-traduccion.mjs` en verde
 - [ ] `node scripts/check-build.mjs` en verde
 - [ ] Traducción con el pipeline de `docs/idioma/` (brief, glosario, edición nativa)
-- [ ] Revisado contra `docs/diseno/reglas-visuales.md`
+- [ ] Revisado contra `docs/diseno/DESIGN.md`
 - [ ] Revisado en la vista previa
 - [ ] Sin correo personal ni datos privados
 - [ ] Si cambian imágenes: los mismos archivos en los dos idiomas

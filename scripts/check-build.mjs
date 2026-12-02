@@ -55,7 +55,13 @@ for (const file of htmlFiles) {
   if (h1s !== 1) errors.push(`${page}: ${h1s} etiquetas <h1> (debe haber una).`);
 
   for (const img of html.match(/<img\b[^>]*>/g) || []) {
-    if (!/\balt=/.test(img)) errors.push(`${page}: imagen sin alt.`);
+    if (!/\salt(=|\s|>)/.test(img)) errors.push(`${page}: imagen sin alt.`);
+  }
+
+  const hreflangs = [...html.matchAll(/hreflang="?([A-Za-z-]+)"?/g)].map((match) => match[1].toLowerCase());
+  const languages = [...new Set(hreflangs.filter((lang) => lang !== 'x-default').map((lang) => lang.slice(0, 2)))];
+  if (languages.length < 2 && !page.endsWith('/404.html')) {
+    warnings.push(`${page}: sin versión en el otro idioma (hreflang).`);
   }
 
   if (expectIndex && !/content="index,follow/.test(html)) {

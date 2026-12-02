@@ -1,15 +1,40 @@
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <p class="footer-name">citlallihg<span class="brand-dot" aria-hidden="true">.</span></p>
-      <p class="footer-tagline">{{ i18n "footer_tagline" }}</p>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name">citlallihg<span class="brand-dot" aria-hidden="true">.</span></p>
+        <p class="footer-tagline">{{ i18n "footer_tagline" }}</p>
+      </div>
+      <nav class="footer-col footer-nav" aria-label="{{ i18n "footer_nav" }}">
+        <p class="footer-label">{{ i18n "footer_nav" }}</p>
+        <ul class="footer-list">
+          {{ range site.Menus.main }}
+          {{ $current := or ($.IsMenuCurrent "main" .) (and (ne .URL "/") (hasPrefix $.RelPermalink .URL)) }}
+          <li><a href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <p class="footer-label">{{ i18n "footer_contact" }}</p>
+        <ul class="footer-list">
+          <li><a href="mailto:{{ site.Params.contactEmail }}" data-umami-event="email">{{ site.Params.contactEmail }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-label">{{ i18n "footer_social" }}</p>
+        <ul class="footer-list">
+          <li><a href="{{ site.Params.behance }}" data-umami-event="outbound-behance">Behance</a></li>
+          <li><a href="{{ site.Params.medium }}" data-umami-event="outbound-medium">Medium</a></li>
+          <li><a href="{{ site.Params.linkedin }}" data-umami-event="outbound-linkedin">LinkedIn</a></li>
+        </ul>
+      </div>
     </div>
-    <ul class="footer-links">
-      <li><a href="mailto:{{ site.Params.contactEmail }}" data-umami-event="email">{{ site.Params.contactEmail }}</a></li>
-      <li><a href="{{ site.Params.behance }}" data-umami-event="outbound-behance">Behance</a></li>
-      <li><a href="{{ site.Params.medium }}" data-umami-event="outbound-medium">Medium</a></li>
-      <li><a href="{{ site.Params.linkedin }}" data-umami-event="outbound-linkedin">LinkedIn</a></li>
-    </ul>
-    <p class="footer-note">© {{ now.Year }} {{ site.Params.author }}</p>
+    <div class="footer-base">
+      <p class="footer-note">© {{ now.Year }} {{ site.Params.author }}</p>
+      <div class="footer-utils">
+        <button class="footer-a11y" type="button" data-a11y-open>{{ i18n "a11y_open" }}</button>
+        {{ partial "lang-switch.html" . }}
+      </div>
+    </div>
   </div>
 </footer>

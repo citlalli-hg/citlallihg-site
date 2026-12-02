@@ -1,0 +1,14 @@
+<div class="contacto-grid">
+  <div class="contacto-col">
+    <p class="footer-label">{{ i18n "footer_contact" }}</p>
+    <a class="contacto-link" href="mailto:{{ site.Params.contactEmail }}" data-umami-event="email">{{ site.Params.contactEmail }}</a>
+  </div>
+  <div class="contacto-col">
+    <p class="footer-label">{{ i18n "footer_social" }}</p>
+    <ul class="contacto-list">
+      <li><a href="{{ site.Params.behance }}" data-umami-event="outbound-behance">Behance</a></li>
+      <li><a href="{{ site.Params.medium }}" data-umami-event="outbound-medium">Medium</a></li>
+      <li><a href="{{ site.Params.linkedin }}" data-umami-event="outbound-linkedin">LinkedIn</a></li>
+    </ul>
+  </div>
+</div>

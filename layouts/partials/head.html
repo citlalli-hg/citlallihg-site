@@ -16,6 +16,19 @@
 {{ if eq .Language.Lang "es" }}{{ $es = . }}{{ end }}
 {{ end }}
 <link rel="alternate" hreflang="x-default" href="{{ $es.Permalink }}">
+{{ partial "lang-detect.html" . }}
+<script>
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('citlallihg-a11y') || '{}');
+    var d = document.documentElement;
+    if (s.text) d.classList.add('a11y-text');
+    if (s.links) d.classList.add('a11y-links');
+    if (s.reading) d.classList.add('a11y-reading');
+    if (s.motion) d.classList.add('a11y-motion');
+  } catch (error) {}
+})();
+</script>
 
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
@@ -39,14 +52,16 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141029" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
-<link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16.png" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 <link rel="me" href="{{ site.Params.behance }}">
 <link rel="me" href="{{ site.Params.medium }}">
 <link rel="me" href="{{ site.Params.linkedin }}">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

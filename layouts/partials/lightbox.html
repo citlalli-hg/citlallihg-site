@@ -1,0 +1,18 @@
+<dialog class="lightbox" id="lightbox" aria-label="{{ i18n "lightbox_label" }}">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <p class="lightbox-count" aria-live="polite"><span data-lightbox-index>1</span> / <span data-lightbox-total>1</span></p>
+      <div class="lightbox-tools">
+        <button type="button" class="lightbox-btn" data-lightbox-zoom data-zoom="{{ i18n "lightbox_zoom" }}" data-fit="{{ i18n "lightbox_fit" }}" aria-pressed="false">{{ i18n "lightbox_zoom" }}</button>
+        <a class="lightbox-btn" data-lightbox-original href="#" target="_blank" rel="noopener">{{ i18n "lightbox_original" }}</a>
+        <button type="button" class="lightbox-btn" data-lightbox-close>{{ i18n "lightbox_close" }}</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" data-lightbox-stage>
+      <button type="button" class="lightbox-nav lightbox-nav--prev" data-lightbox-prev aria-label="{{ i18n "lightbox_prev" }}">←</button>
+      <img data-lightbox-image alt="" decoding="async">
+      <button type="button" class="lightbox-nav lightbox-nav--next" data-lightbox-next aria-label="{{ i18n "lightbox_next" }}">→</button>
+    </div>
+    <p class="lightbox-caption" data-lightbox-caption hidden></p>
+  </div>
+</dialog>
