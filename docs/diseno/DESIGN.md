@@ -23,6 +23,8 @@ Editorial, claro y estructurado. Fondo blanco o lavanda muy suave, títulos índ
 | `accent` | `#E01D47` | `#FF4F6E` | Palabra o cifra ≥ 24 px, foco |
 | `accent-ink` | `#B8123B` | `#FF7A92` | Etiquetas pequeñas |
 | `accent-fill` / `on-accent` | `#E01D47` / `#FFFFFF` | igual | Pastilla o botón comercial |
+| `btn-bg` / `btn-ink` | `#2D235E` / `#FFFFFF` | `#EEEBF7` / `#121020` | Botón primario |
+| `btn-bg-hover` / `btn-ink-hover` | `#E01D47` / `#FFFFFF` | `#FF4F6E` / `#121020` | Hover del primario |
 | `on-band` / `on-band-accent` / `on-band-muted` | `#FFFFFF` / `#FDB3C5` / `#C9C2EC` | `#EEEBF7` / igual / igual | Sobre `surface-band` |
 | `sev-high` / `sev-medium` / `sev-low` | `#B8123B` / `#B45F00` / `#5A4FA0` | `#FF7A92` / `#F0A54A` / `#A9A0E8` | Severidad con palabra |
 | `gradient-start` / `gradient-mid` / `gradient-end` | `#D4102F` / `#E01D47` / `#EB6420` | igual | Solo logo expresivo y pictogramas |
@@ -49,6 +51,13 @@ Impresión: multiplica por 0.75 para pasar de px a pt (`body` = 12 pt en present
 ## 4. Componentes
 
 `Logo`, `Button`, `Chip`, `Eyebrow`, `Metric`, `StarBlock`, `Credential`, `CaseCard`, `PriceBlock`, `Severity`, `DataTable`, `DocFooter`. Cada uno tiene su guía y vista previa en la sección Componentes. Los de prueba (`Metric`, `StarBlock`, `Credential`, `CaseCard`) son obligatorios en cualquier pieza que busque generar confianza: cotización, CV, portafolio y caso.
+
+### Botón
+
+- Primario: fondo `btn-bg`, texto `btn-ink`, pastilla de 44 px, mono 12 px en mayúsculas.
+- Hover: `btn-bg-hover` y `btn-ink-hover`.
+- Secundario (fantasma): sin relleno, borde y texto en `heading`; hover con relleno `heading` y texto `surface`.
+- Sobre `surface-band`: invertir a `on-band` con texto `surface-band`.
 
 ### Marca
 
