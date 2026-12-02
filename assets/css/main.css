@@ -403,6 +403,25 @@ body.menu-open { overflow: hidden; }
 
 .hero:hover::before { opacity: 1; }
 
+.hero-art {
+  position: absolute;
+  right: clamp(24px, 5vw, 96px);
+  bottom: var(--space-6);
+  z-index: 0;
+  width: min(21vw, 300px);
+  height: auto;
+  pointer-events: none;
+  --hero-art-line: color-mix(in srgb, var(--brand-indigo) 55%, var(--surface-hero));
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-art { --hero-art-line: var(--on-band-muted); }
+}
+
+@media (max-width: 900px) {
+  .hero-art { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero::before { display: none; }
 }
