@@ -95,6 +95,11 @@ a { color: inherit; }
   border-radius: var(--radius-sm);
 }
 
+.contact-band :focus-visible,
+.menu-overlay :focus-visible {
+  outline-color: var(--on-band);
+}
+
 .wrap {
   width: 100%;
   max-width: var(--wrap);
