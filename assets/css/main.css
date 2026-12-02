@@ -413,6 +413,27 @@ body.menu-open { overflow: hidden; }
 
 .hero:hover::before { opacity: 1; }
 
+.hero-art__ring {
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+  animation: hero-art-draw 1.1s 0.2s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+.hero-art__disc {
+  opacity: 0;
+  transform-origin: 265px 200px;
+  transform: scale(0.92);
+  animation: hero-art-pop 0.7s 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes hero-art-draw { to { stroke-dashoffset: 0; } }
+@keyframes hero-art-pop { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art__ring,
+  .hero-art__disc { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0; }
+}
+
 .hero-art {
   position: absolute;
   right: clamp(24px, 5vw, 96px);
@@ -642,7 +663,7 @@ body.menu-open { overflow: hidden; }
   margin: 0 0 var(--space-4);
   color: var(--heading);
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 4.5vw, 2.5rem);
+  font-size: clamp(2rem, 5vw, 2.75rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -692,7 +713,7 @@ body.menu-open { overflow: hidden; }
   margin: 0 0 var(--space-4);
   color: var(--heading);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.4vw, 1.75rem);
+  font-size: clamp(1.75rem, 4vw, 2rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -711,7 +732,7 @@ body.menu-open { overflow: hidden; }
   margin: 0 0 var(--space-4);
   color: var(--heading);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.4vw, 1.75rem);
+  font-size: clamp(1.75rem, 4vw, 2rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -797,7 +818,7 @@ body.menu-open { overflow: hidden; }
   margin-bottom: 0.5em;
   color: var(--heading);
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -890,7 +911,7 @@ body.menu-open { overflow: hidden; }
   margin: 0 0 var(--space-4);
   color: var(--heading);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.4vw, 1.75rem);
+  font-size: clamp(1.75rem, 4vw, 2rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1125,7 +1146,7 @@ body.menu-open { overflow: hidden; }
   margin: 0 0 var(--space-2);
   color: var(--on-band);
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -1152,7 +1173,7 @@ body.menu-open { overflow: hidden; }
   margin: 0 0 var(--space-3);
   color: var(--heading);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.4vw, 1.75rem);
+  font-size: clamp(1.75rem, 4vw, 2rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
