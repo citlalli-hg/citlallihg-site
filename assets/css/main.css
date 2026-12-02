@@ -1747,3 +1747,48 @@ html.a11y-motion *::after { animation: none !important; transition: none !import
     gap: 0 var(--space-4);
   }
 }
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin: var(--space-6) 0 var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.contacto-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.contacto-link:hover { color: var(--accent-ink); }
+
+.contacto-list { margin: 0; padding: 0; list-style: none; }
+
+.contacto-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contacto-list a:hover { color: var(--accent-ink); }
+
+@media (max-width: 520px) {
+  .contacto-grid { grid-template-columns: 1fr; }
+}
+
+.prose .contacto-link,
+.prose .contacto-list a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.prose .contacto-link:hover,
+.prose .contacto-list a:hover { color: var(--accent-ink); }

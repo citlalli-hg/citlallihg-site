@@ -5,7 +5,9 @@ description: "Escríbeme y cuéntame en qué estás trabajando."
 type: page
 ---
 
-Escríbeme a [hola@citlallihg.com](mailto:hola@citlallihg.com). Respondo en un día hábil.
+Respondo en un día hábil.
+
+{{< contacto >}}
 
 ## Qué ayuda incluir
 
