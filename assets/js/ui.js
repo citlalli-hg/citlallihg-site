@@ -178,6 +178,54 @@
     });
   }
 
+  var a11yPanel = document.getElementById('a11y-panel');
+
+  if (a11yPanel) {
+    var a11ySettings = {};
+    try { a11ySettings = JSON.parse(localStorage.getItem('citlallihg-a11y') || '{}'); } catch (error) {}
+
+    var saveA11y = function () {
+      try { localStorage.setItem('citlallihg-a11y', JSON.stringify(a11ySettings)); } catch (error) {}
+    };
+
+    var applyA11y = function (key, on) {
+      a11ySettings[key] = on;
+      document.documentElement.classList.toggle('a11y-' + key, on);
+      saveA11y();
+      document.querySelectorAll('[data-a11y-setting="' + key + '"]').forEach(function (button) {
+        button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (key === 'motion') document.dispatchEvent(new Event('a11y-motion'));
+    };
+
+    document.querySelectorAll('[data-a11y-setting]').forEach(function (button) {
+      var key = button.getAttribute('data-a11y-setting');
+      button.setAttribute('aria-pressed', a11ySettings[key] ? 'true' : 'false');
+      button.addEventListener('click', function () { applyA11y(key, !a11ySettings[key]); });
+    });
+
+    document.querySelectorAll('[data-a11y-open]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (typeof a11yPanel.showModal === 'function') a11yPanel.showModal();
+        else a11yPanel.setAttribute('open', '');
+        var close = a11yPanel.querySelector('[data-a11y-close]');
+        if (close) close.focus();
+      });
+    });
+
+    var a11yClose = a11yPanel.querySelector('[data-a11y-close]');
+    if (a11yClose) a11yClose.addEventListener('click', function () { a11yPanel.close(); });
+
+    a11yPanel.addEventListener('click', function (event) {
+      if (event.target === a11yPanel) a11yPanel.close();
+    });
+
+    var a11yReset = a11yPanel.querySelector('[data-a11y-reset]');
+    if (a11yReset) a11yReset.addEventListener('click', function () {
+      ['text', 'links', 'reading', 'motion'].forEach(function (key) { applyA11y(key, false); });
+    });
+  }
+
   var bar = document.querySelector('[data-index-bar]');
 
   document.addEventListener('click', function (event) {

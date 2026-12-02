@@ -10,6 +10,7 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  {{ partial "a11y-panel.html" . }}
   {{ if .IsPage }}{{ partial "lightbox.html" . }}{{ end }}
   {{ with resources.Get "js/background.js" }}
   {{ $bg := . | minify | fingerprint }}

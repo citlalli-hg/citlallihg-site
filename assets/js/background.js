@@ -223,7 +223,7 @@ void main() {
   }
 
   function update() {
-    if (motionQuery.matches) {
+    if (motionQuery.matches || document.documentElement.classList.contains('a11y-motion')) {
       stopLoop();
       hoverTarget = 0;
       hover = 0;
@@ -256,6 +256,8 @@ void main() {
       update();
     }, { threshold: 0.01 }).observe(hero);
   }
+
+  document.addEventListener('a11y-motion', update);
 
   document.addEventListener('visibilitychange', update);
 
