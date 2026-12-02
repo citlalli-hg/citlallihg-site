@@ -194,10 +194,10 @@
     var link = event.target.closest('a[href]');
     if (!link) return;
 
-    var isLanguage = link.classList.contains('lang-link') || link.closest('.menu-lang');
+    var isLanguage = link.classList.contains('lang-switch__option') || link.classList.contains('lang-link') || link.closest('.menu-lang');
     if (!isLanguage) return;
 
-    var lang = (link.getAttribute('hreflang') || '').slice(0, 2);
+    var lang = link.getAttribute('lang') || (link.getAttribute('hreflang') || '').slice(0, 2);
     if (!lang) {
       lang = link.getAttribute('href').indexOf('/en/') === 0 ? 'en' : 'es';
     }

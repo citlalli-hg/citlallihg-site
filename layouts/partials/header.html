@@ -10,17 +10,7 @@
       <a href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a>
       {{ end }}
     </nav>
-    <div class="lang">
-      {{ if .IsTranslated }}
-        {{ range .Translations }}
-        <a class="lang-link" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
-        {{ end }}
-      {{ else }}
-        {{ $other := false }}
-        {{ range site.Home.AllTranslations }}{{ if ne .Language.Lang site.Language.Lang }}{{ $other = . }}{{ end }}{{ end }}
-        {{ with $other }}<a class="lang-link" href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }}
-      {{ end }}
-    </div>
+    {{ partial "lang-switch.html" . }}
     <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
       {{ i18n "menu" }}
     </button>
@@ -50,15 +40,7 @@
         <li><a href="{{ site.Params.linkedin }}">LinkedIn</a></li>
       </ul>
       <div class="menu-lang">
-        {{ if .IsTranslated }}
-          {{ range .Translations }}
-          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
-          {{ end }}
-        {{ else }}
-          {{ $other := false }}
-          {{ range site.Home.AllTranslations }}{{ if ne .Language.Lang site.Language.Lang }}{{ $other = . }}{{ end }}{{ end }}
-          {{ with $other }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }}
-        {{ end }}
+        {{ partial "lang-switch.html" . }}
       </div>
     </div>
   </div>
