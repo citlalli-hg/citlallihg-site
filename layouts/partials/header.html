@@ -6,27 +6,28 @@
     </a>
     <nav class="site-nav" aria-label="{{ i18n "nav_label" }}">
       {{ range site.Menus.main }}
-      <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ $current := or ($.IsMenuCurrent "main" .) (and (ne .URL "/") (hasPrefix $.RelPermalink .URL)) }}
+      <a href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a>
       {{ end }}
     </nav>
     <div class="lang">
       {{ if .IsTranslated }}
         {{ range .Translations }}
-        <a class="lang-link" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
+        <a class="lang-link" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
         {{ end }}
       {{ else }}
         {{ $other := false }}
         {{ range site.Home.AllTranslations }}{{ if ne .Language.Lang site.Language.Lang }}{{ $other = . }}{{ end }}{{ end }}
-        {{ with $other }}<a class="lang-link" href="{{ .RelPermalink }}">{{ .Language.Label }}</a>{{ end }}
+        {{ with $other }}<a class="lang-link" href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }}
       {{ end }}
     </div>
-    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
       {{ i18n "menu" }}
     </button>
   </div>
 </header>
 
-<div class="menu-overlay" id="site-menu" hidden>
+<div class="menu-overlay" id="site-menu" role="dialog" aria-modal="true" aria-label="{{ i18n "menu_label" }}" hidden>
   <div class="menu-inner wrap">
     <div class="menu-head">
       <span class="menu-brand">citlallihg<span class="brand-dot" aria-hidden="true">.</span></span>
@@ -36,7 +37,8 @@
     </div>
     <nav class="menu-links" aria-label="{{ i18n "menu_label" }}">
       {{ range $i, $m := site.Menus.main }}
-      <a href="{{ $m.URL }}" style="--i: {{ $i }}">
+      {{ $current := or ($.IsMenuCurrent "main" $m) (and (ne $m.URL "/") (hasPrefix $.RelPermalink $m.URL)) }}
+      <a href="{{ $m.URL }}" style="--i: {{ $i }}"{{ if $current }} aria-current="page"{{ end }}>
         <span class="menu-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>{{ $m.Name }}
       </a>
       {{ end }}
@@ -50,12 +52,12 @@
       <div class="menu-lang">
         {{ if .IsTranslated }}
           {{ range .Translations }}
-          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
+          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
           {{ end }}
         {{ else }}
           {{ $other := false }}
           {{ range site.Home.AllTranslations }}{{ if ne .Language.Lang site.Language.Lang }}{{ $other = . }}{{ end }}{{ end }}
-          {{ with $other }}<a href="{{ .RelPermalink }}">{{ .Language.Label }}</a>{{ end }}
+          {{ with $other }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }}
         {{ end }}
       </div>
     </div>
