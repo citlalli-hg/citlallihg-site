@@ -35,10 +35,10 @@ Editorial, claro y estructurado. Fondo blanco o lavanda muy suave, títulos índ
 | Estilo | Familia | Tamaño / interlínea | Peso | Uso |
 | --- | --- | --- | --- | --- |
 | `display-xl` | Bricolage Grotesque | 64 / 0.95, −0.035em | 800 | Portada |
-| `display-lg` | Bricolage Grotesque | 44 / 1, −0.03em | 800 | Título de documento |
+| `display-lg` | Bricolage Grotesque | 40 / 1, −0.03em | 800 | Título de documento |
 | `metric` | Bricolage Grotesque | 56 / 1, −0.03em | 800 | Cifra de prueba |
-| `h1` | Bricolage Grotesque | 32 / 1.1, −0.02em | 700 | Título de página |
-| `h2` | Bricolage Grotesque | 24 / 1.2 | 700 | Sección |
+| `h1` | Bricolage Grotesque | 28 / 1.1, −0.02em | 700 | Título de página |
+| `h2` | Bricolage Grotesque | 20 / 1.2 | 700 | Sección |
 | `h3` | Bricolage Grotesque | 18 / 1.3 | 600 | Subtítulo |
 | `body` | Instrument Sans | 16 / 1.6 | 400 | Cuerpo |
 | `body-sm` | Instrument Sans | 14 / 1.5 | 400 | Notas, celdas |
