@@ -179,7 +179,7 @@ a { color: inherit; }
   color: var(--heading);
   font-family: var(--font-display);
   font-size: 1.125rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
 }
@@ -274,7 +274,7 @@ body.menu-open { overflow: hidden; }
 .menu-brand {
   font-family: var(--font-display);
   font-size: 1.125rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -1117,7 +1117,7 @@ body.menu-open { overflow: hidden; }
   color: var(--heading);
   font-family: var(--font-display);
   font-size: 1.125rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -1165,7 +1165,7 @@ body.menu-open { overflow: hidden; }
 .intro-veil__word {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 
