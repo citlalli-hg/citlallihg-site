@@ -54,7 +54,7 @@ Impresión: multiplica por 0.75 para pasar de px a pt (`body` = 12 pt en present
 
 ### Botón
 
-- Primario: fondo `btn-bg`, texto `btn-ink`, pastilla de 44 px, mono 12 px en mayúsculas.
+- Primario: fondo `btn-bg`, texto `btn-ink`, radio de 4 px, 44 px de alto, mono 12 px en mayúsculas.
 - Hover: `btn-bg-hover` y `btn-ink-hover`.
 - Secundario (fantasma): sin relleno, borde y texto en `heading`; hover con relleno `heading` y texto `surface`.
 - Sobre `surface-band`: invertir a `on-band` con texto `surface-band`.

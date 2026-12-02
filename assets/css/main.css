@@ -543,7 +543,7 @@ body.menu-open { overflow: hidden; }
   min-height: 44px;
   padding: 0 var(--space-5);
   border: 1px solid var(--btn-bg);
-  border-radius: var(--radius-pill);
+  border-radius: 4px;
   background: var(--btn-bg);
   color: var(--btn-ink);
   font-family: var(--font-mono);
