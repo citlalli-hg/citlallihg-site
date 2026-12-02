@@ -50,6 +50,22 @@ Impresión: multiplica por 0.75 para pasar de px a pt (`body` = 12 pt en present
 
 `Logo`, `Button`, `Chip`, `Eyebrow`, `Metric`, `StarBlock`, `Credential`, `CaseCard`, `PriceBlock`, `Severity`, `DataTable`, `DocFooter`. Cada uno tiene su guía y vista previa en la sección Componentes. Los de prueba (`Metric`, `StarBlock`, `Credential`, `CaseCard`) son obligatorios en cualquier pieza que busque generar confianza: cotización, CV, portafolio y caso.
 
+### Marca
+
+Los SVG oficiales viven en `static/img/marca/`:
+
+| Archivo | Uso |
+| --- | --- |
+| `hg-mark-small-indigo.svg` · `hg-mark-small-white.svg` | 16–23 px: header, cierre de artículo y favicon |
+| `hg-mark-indigo.svg` | desde 24 px sobre `surface` o `surface-soft` |
+| `hg-mark-white.svg` | sobre `surface-band`, fotografía o tema oscuro |
+| `hg-mark-ink.svg` | una tinta o impresión |
+| `hg-mark-gradient.svg` | expresiva, mínimo 40 px; nunca junto a la versión plana |
+
+- Lockup: monograma + `citlallihg` en display 700.
+- Área de respeto: dos veces el trazo de la h a cada lado.
+- No recolorear la versión plana ni usar índigo sobre fondo oscuro.
+
 ## 5. Layout
 
 Espaciado en base 4: `space-1` 4 · `space-2` 8 · `space-3` 12 · `space-4` 16 · `space-5` 24 · `space-6` 32 · `space-7` 48 · `space-8` 64 · `space-9` 96. Radios: `radius-sm` 6, `radius-md` 14, `radius-lg` 20, `radius-pill` 999. Retículas de 12 columnas en carta vertical, 16:9 y web (detalle en el manual).
