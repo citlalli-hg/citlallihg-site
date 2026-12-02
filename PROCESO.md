@@ -44,7 +44,7 @@ Cada push publica automáticamente en su entorno. Hugo construye `public/` y eso
 - [ ] Nada se rompe sin JavaScript
 - [ ] Los cambios están en `content/`, `layouts/`, `assets/` o `i18n/`, y en los documentos de proceso
 - [ ] El par ES/EN pasa `node scripts/check-traduccion.mjs`
-- [ ] Revisado contra `docs/diseno/reglas-visuales.md` (escala, pesos, espaciado, un solo acento)
+- [ ] Revisado contra `docs/diseno/DESIGN.md` (escala, pesos, espaciado, un solo acento)
 
 ## Cómo se revisa
 

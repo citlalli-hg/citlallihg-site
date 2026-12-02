@@ -1,8 +1,6 @@
 {{ define "main" }}
 {{ partial "intro.html" . }}
 <section class="hero">
-  {{ partial "background.html" . }}
-  <div class="hero-mark" aria-hidden="true">{{ partial "mark.html" (dict "variant" "hero") }}</div>
   <div class="wrap hero-inner">
     <div class="hero-meta">
       <p class="eyebrow">{{ .Params.eyebrow }}</p>
