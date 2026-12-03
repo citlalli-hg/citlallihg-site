@@ -31,7 +31,10 @@
 {{- end -}}
 
 {{- if .IsPage -}}
-  {{- if eq .Layout "caso" -}}
+  {{- if eq .Layout "servicio" -}}
+    {{- $service := dict "@type" "Service" "name" .Title "description" $desc "url" .Permalink "serviceType" .Title "provider" (dict "@id" $personID) "areaServed" (dict "@type" "Country" "name" (cond (eq site.Language.Lang "es") "México" "Mexico")) "inLanguage" site.Language.Locale -}}
+    {{- $graph = $graph | append $service -}}
+  {{- else if eq .Layout "caso" -}}
     {{- $case := dict "@type" "CreativeWork" "name" .Title "description" $desc "url" .Permalink "inLanguage" site.Language.Locale "creator" (dict "@id" $personID) "image" $og "about" (.Params.tags | default (slice)) "keywords" (.Params.tags | default (slice)) "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) -}}
     {{- if not .Date.IsZero -}}
       {{- $case = merge $case (dict "datePublished" (.Date.Format "2006-01-02")) -}}
@@ -40,6 +43,9 @@
   {{- else if in (slice "escritos" "writing") .Section -}}
     {{- $article := dict "@type" "BlogPosting" "headline" .Title "description" $desc "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "inLanguage" site.Language.Locale "author" (dict "@id" $personID) "publisher" (dict "@id" $personID) "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "image" $og "keywords" (.Params.temas | default (slice)) "articleSection" .CurrentSection.Title "wordCount" .WordCount -}}
     {{- $graph = $graph | append $article -}}
+  {{- else if eq .TranslationKey "glossary" -}}
+    {{- $termSet := dict "@type" "DefinedTermSet" "name" .Title "description" $desc "url" .Permalink "inLanguage" site.Language.Locale "publisher" (dict "@id" $personID) -}}
+    {{- $graph = $graph | append $termSet -}}
   {{- else -}}
     {{- $ptype := "WebPage" -}}
     {{- if eq .TranslationKey "about" }}{{ $ptype = "AboutPage" }}{{ end -}}
