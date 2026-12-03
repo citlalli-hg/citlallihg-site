@@ -32,6 +32,8 @@ jobs:
     steps:
       - name: Clonar el repositorio
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Verificar traducciones
         run: node scripts/check-traduccion.mjs
