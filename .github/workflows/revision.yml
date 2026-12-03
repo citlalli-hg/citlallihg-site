@@ -39,6 +39,9 @@ jobs:
       - name: Construir en modo staging
         run: hugo --minify --gc --environment staging
 
+      - name: Generar Markdown y llms
+        run: node scripts/generate-llms.mjs
+
       - name: Verificar el build
         run: node scripts/check-build.mjs
 
