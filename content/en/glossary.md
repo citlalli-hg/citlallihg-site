@@ -3,6 +3,7 @@ title: "Glossary"
 seoTitle: "Glossary of product, UX and experimentation · Citlallihg"
 description: "Short definitions of onboarding, retention, micro-hypotheses, A/B testing and other terms I use on the site."
 translationKey: "glossary"
+translatedAt: 2026-12-03
 type: page
 eyebrow: "Terms"
 ---

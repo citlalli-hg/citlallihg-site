@@ -3,6 +3,7 @@ title: "Interface design"
 seoTitle: "Interface design and design systems · Citlallihg"
 description: "I design clear flows and interfaces, with system and judgment, so the product explains itself."
 translationKey: "service-interface"
+translatedAt: 2026-12-03
 layout: "servicio"
 eyebrow: "Service 03"
 order: "03"

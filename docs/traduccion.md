@@ -73,12 +73,12 @@ El glosario está en [glosario-traduccion.md](glosario-traduccion.md). Reglas de
 - Glosario de traducción.
 - Historial completo en CI (`fetch-depth: 0`) para detectar atrasos.
 
-### Fase 2 — flujo de revisión
+### Fase 2 — flujo de revisión (hecha)
 
-- Plantilla de PR con checklist de traducción.
-- Campo opcional `translatedAt` en el front matter del inglés.
-- Etiqueta `traduccion` para PRs que solo tocan inglés.
-- Revisión de estilo en voz alta antes de publicar.
+- Plantilla de PR con checklist de traducción en `.github/pull_request_template.md`.
+- Campo opcional `translatedAt` en el front matter del inglés; el verificador valida el formato `YYYY-MM-DD` y avisa si es anterior a la fecha del original.
+- Etiqueta `traduccion` para PRs que solo tocan un idioma.
+- Checklist de revisión: alt, descripciones, glosario, enlaces por idioma y vista previa.
 
 ### Fase 3 — borrador asistido
 
