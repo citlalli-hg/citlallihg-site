@@ -2,6 +2,9 @@
 User-agent: *
 Allow: /
 
+# LLMs: {{ "llms.txt" | absURL }}
+# LLMs-full: {{ "llms-full.txt" | absURL }}
+
 Sitemap: {{ "sitemap.xml" | absURL }}
 {{- else -}}
 User-agent: *

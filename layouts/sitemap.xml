@@ -4,8 +4,10 @@
   {{- if .Permalink -}}
   <url>
     <loc>{{ .Permalink }}</loc>
-    {{- if not .Lastmod.IsZero }}
-    <lastmod>{{ safeHTML (.Lastmod.Format "2006-01-02T15:04:05-07:00") }}</lastmod>
+    {{- $lm := .Lastmod }}
+    {{- if $lm.IsZero }}{{ $lm = .Date }}{{ end }}
+    {{- if not $lm.IsZero }}
+    <lastmod>{{ safeHTML ($lm.Format "2006-01-02T15:04:05-07:00") }}</lastmod>
     {{- end }}
     {{- with .Sitemap.ChangeFreq }}
     <changefreq>{{ . }}</changefreq>

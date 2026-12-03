@@ -67,6 +67,9 @@ jobs:
       - name: Construir el sitio
         run: hugo --minify --gc --environment ${{ steps.destino.outputs.rama == 'main' && 'production' || 'staging' }}
 
+      - name: Generar Markdown y llms
+        run: node scripts/generate-llms.mjs
+
       - name: Verificar el build
         run: node scripts/check-build.mjs ${{ steps.destino.outputs.rama == 'main' && '--index' || '' }}
 

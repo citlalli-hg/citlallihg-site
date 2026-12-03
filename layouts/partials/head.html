@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{ $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
+{{ $title := or .Params.seoTitle (cond .IsHome site.Title (printf "%s · %s" .Title site.Title)) }}
 <title>{{ $title }}</title>
 {{ $desc := or .Description site.Params.description }}
 <meta name="description" content="{{ $desc }}">
@@ -16,6 +16,8 @@
 {{ if eq .Language.Lang "es" }}{{ $es = . }}{{ end }}
 {{ end }}
 <link rel="alternate" hreflang="x-default" href="{{ $es.Permalink }}">
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}index.md" title="Markdown">
+<meta name="author" content="{{ site.Params.author }}">
 {{ partial "lang-detect.html" . }}
 <script>
 (function () {
@@ -35,6 +37,8 @@
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+{{ range .AllTranslations }}{{ if ne .Language.Lang site.Language.Lang }}<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">{{ end }}{{ end }}
 {{ $og := "img/og.jpg" | absURL }}
 {{ with .Params.cover }}
   {{ with resources.Get (printf "img/escritos/%s" .) }}
@@ -45,8 +49,11 @@
 <meta property="og:image" content="{{ $og }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-{{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+{{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ if not .Lastmod.IsZero }}<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}{{ end }}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $og }}">
 
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">

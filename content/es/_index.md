@@ -1,5 +1,6 @@
 ---
 title: "Citlallihg"
+seoTitle: "Diseño de producto y UX · Citlallihg"
 eyebrow: "Citlalli Hernández · Diseño de producto y UX"
 hero: "Diseño con sentido."
 lede: "Productos digitales para las personas que los usan."

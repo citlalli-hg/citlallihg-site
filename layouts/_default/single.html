@@ -17,6 +17,15 @@
     <div class="prose">{{ .Content }}</div>
     <p class="endmark">{{ partial "mark.html" (dict "variant" "end") }}</p>
     {{ with .Params.medium }}<p class="article-note"><a href="{{ . }}" rel="noopener" data-umami-event="outbound-medium">{{ i18n "published_note" }}</a></p>{{ end }}
+    {{ $related := first 2 (where .CurrentSection.RegularPages "Permalink" "ne" .Permalink) }}
+    {{ with $related }}
+    <section class="related">
+      <p class="eyebrow">{{ i18n "related" }}</p>
+      <ul class="related-list">
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      </ul>
+    </section>
+    {{ end }}
     <footer class="article-foot">
       {{ with site.GetPage (printf "/%s" site.Params.writingSection) }}
       <a class="back" href="{{ .RelPermalink }}">← {{ i18n "back_to_writing" }}</a>
