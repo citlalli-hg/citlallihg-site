@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Clonar el repositorio
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Preparar Node
         uses: actions/setup-node@v4
