@@ -3,6 +3,7 @@ title: "Services"
 seoTitle: "Product consulting, research and UX design · Citlallihg"
 description: "User research, product strategy and interface design for teams that need clarity before building."
 translationKey: "services"
+translatedAt: 2026-12-03
 layout: "service-list"
 eyebrow: "Consulting"
 ---
