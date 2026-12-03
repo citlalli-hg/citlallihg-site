@@ -80,11 +80,22 @@ El glosario está en [glosario-traduccion.md](glosario-traduccion.md). Reglas de
 - Etiqueta `traduccion` para PRs que solo tocan un idioma.
 - Checklist de revisión: alt, descripciones, glosario, enlaces por idioma y vista previa.
 
-### Fase 3 — borrador asistido
+### Fase 3 — borrador asistido (hecha)
 
-- Comando `node scripts/translate.mjs <archivo>` que genera un borrador EN con el glosario.
-- El borrador se revisa y se ajusta; nunca se publica directo.
-- Memoria de traducción: reutilizar frases ya aprobadas.
+- `node scripts/translate.mjs <archivo-es>` genera un borrador EN con el glosario y lo deja en `drafts/en/`.
+- Con `ANTHROPIC_API_KEY` llama a Claude y valida estructura, imágenes, shortcodes y campos traducidos.
+- Sin clave, o con `--brief`, escribe el prompt completo para que Claude u otro agente haga el borrador.
+- `--review <borrador>` pide una revisión bilingüe a Claude y deja `*.review.md` con veredicto y observaciones.
+- El borrador nunca se escribe dentro de `content/`: se revisa y después se mueve a `content/en/`.
+- `drafts/` está fuera del repositorio.
+
+```powershell
+$env:ANTHROPIC_API_KEY = "..."
+node scripts/translate.mjs content/es/escritos/rapido-siempre-es-mejor.md
+node scripts/translate.mjs content/es/escritos/rapido-siempre-es-mejor.md --review drafts/en/writing/faster-is-always-better.md
+```
+
+Modelo configurable con `ANTHROPIC_MODEL`; por defecto `claude-sonnet-4-5`.
 
 ### Fase 4 — métricas
 
@@ -95,6 +106,8 @@ El glosario está en [glosario-traduccion.md](glosario-traduccion.md). Reglas de
 
 ```powershell
 node scripts/check-traduccion.mjs
+node scripts/translate.mjs content/es/escritos/foo.md
+node scripts/translate.mjs content/es/escritos/foo.md --review drafts/en/writing/foo.md
 ```
 
 En CI corre en cada PR a `staging` y `main` con historial completo.
