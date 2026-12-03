@@ -59,16 +59,20 @@ Comprobaciones:
 
 - `Content-Type: text/markdown` en los `.md`.
 - El HTML incluye el `link rel="alternate"` al Markdown.
-- `llms.txt` lista las 20 páginas.
+- `llms.txt` lista las 30 páginas.
 - El JSON-LD valida en Schema Markup Validator y Rich Results Test.
 
 ## Estrategia de posicionamiento
 
-Trabajo pendiente, por orden de impacto:
+Implementado:
 
-1. **Clústeres de contenido**: onboarding, retención, experimentación y estrategia de producto, con un artículo pilares y enlaces a los casos.
-2. **Páginas de servicio**: consultoría de producto, investigación y estrategia, para intención comercial.
-3. **Casos con resultados**: mantener cifras y metodología visibles; ya siguen STAR.
-4. **Glosario**: definiciones de onboarding, retención, microhipótesis y A/B testing.
-5. **Actualización trimestral**: revisar fechas, enlaces y datos para mantener `lastmod` con sentido.
-6. **Enlaces internos**: cada artículo enlaza a un caso y cada caso a un artículo.
+- Páginas de servicio en `/servicios/` con schema `Service`.
+- Glosario en `/glosario/` con schema `DefinedTermSet`.
+- Enlaces internos entre artículos, casos, servicios y glosario.
+
+Siguiente:
+
+1. **Clústeres de contenido**: onboarding, retención, experimentación y estrategia de producto.
+2. **Casos con resultados**: mantener cifras y metodología visibles.
+3. **Actualización trimestral**: revisar fechas, enlaces y datos.
+4. **Enlaces internos**: cada artículo enlaza a un caso y cada caso a un artículo.
