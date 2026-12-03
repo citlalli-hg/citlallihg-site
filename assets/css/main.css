@@ -1814,3 +1814,62 @@ html.a11y-motion *::after { animation: none !important; transition: none !import
 }
 
 .related-list a:hover { color: var(--accent-ink); }
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-7) 0;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.service-card:hover { border-color: var(--heading); background: var(--surface-soft); }
+.service-num { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--accent-ink); }
+.service-card h2 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: var(--heading); }
+.service-card p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.service-more { margin-top: auto; padding-top: var(--space-2); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
+
+.service-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.service-aside {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+}
+
+.service-list { margin: 0; padding: 0; list-style: none; }
+.service-list li { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+.service-list li:last-child { border-bottom: 0; }
+
+.service-cta {
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+}
+
+.service-cta h2 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 1.75rem; color: var(--heading); }
+.service-cta p { margin: 0 0 var(--space-4); color: var(--muted); }
+
+@media (max-width: 760px) {
+  .service-grid,
+  .service-layout { grid-template-columns: 1fr; }
+}

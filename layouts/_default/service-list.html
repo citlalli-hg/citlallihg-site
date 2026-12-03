@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="wrap page-wrap">
+  <header class="page-head">
+    {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  <div class="service-grid">
+    {{ range .Pages.ByWeight }}
+    <a class="service-card" href="{{ .RelPermalink }}">
+      {{ with .Params.order }}<span class="service-num">{{ . }}</span>{{ end }}
+      <h2>{{ .Title }}</h2>
+      <p>{{ .Description }}</p>
+      <span class="service-more">{{ i18n "service_more" }} →</span>
+    </a>
+    {{ end }}
+  </div>
+  {{ partial "service-cta.html" . }}
+</div>
+{{ end }}

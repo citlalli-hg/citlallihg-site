@@ -22,6 +22,11 @@ timeZone = "America/Mexico_City"
       caseSection = "casos"
       contactEmail = "hola@citlallihg.com"
     [[languages.es.menus.main]]
+      name = "Servicios"
+      url = "/servicios/"
+      weight = 3
+
+    [[languages.es.menus.main]]
       name = "Casos"
       url = "/casos/"
       weight = 5
@@ -33,6 +38,11 @@ timeZone = "America/Mexico_City"
       name = "Sobre mí"
       url = "/sobre-mi/"
       weight = 20
+    [[languages.es.menus.main]]
+      name = "Glosario"
+      url = "/glosario/"
+      weight = 25
+
     [[languages.es.menus.main]]
       name = "Contacto"
       url = "/contacto/"
@@ -51,6 +61,11 @@ timeZone = "America/Mexico_City"
       caseSection = "work"
       contactEmail = "hola@citlallihg.com"
     [[languages.en.menus.main]]
+      name = "Services"
+      url = "/en/services/"
+      weight = 3
+
+    [[languages.en.menus.main]]
       name = "Work"
       url = "/en/work/"
       weight = 5
@@ -62,6 +77,11 @@ timeZone = "America/Mexico_City"
       name = "About"
       url = "/en/about/"
       weight = 20
+    [[languages.en.menus.main]]
+      name = "Glossary"
+      url = "/en/glossary/"
+      weight = 25
+
     [[languages.en.menus.main]]
       name = "Contact"
       url = "/en/contact/"

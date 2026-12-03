@@ -1,0 +1,23 @@
+{{ define "main" }}
+<article class="service">
+  <div class="wrap page-wrap">
+    <header class="page-head">
+      {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    </header>
+    <div class="service-layout">
+      <div class="prose">{{ .Content }}</div>
+      {{ with .Params.deliverables }}
+      <aside class="service-aside">
+        <p class="footer-label">{{ i18n "service_deliverables" }}</p>
+        <ul class="service-list">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </aside>
+      {{ end }}
+    </div>
+    {{ partial "service-cta.html" . }}
+  </div>
+</article>
+{{ end }}

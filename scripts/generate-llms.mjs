@@ -139,9 +139,11 @@ function walk(dir) {
 function groupFor(url) {
   const pathname = new URL(url).pathname;
   if (pathname === '/') return 'Inicio';
+  if (pathname.startsWith('/servicios') || pathname.startsWith('/en/services')) return 'Servicios';
+  if (pathname.startsWith('/casos') || pathname.startsWith('/en/work')) return 'Casos';
+  if (pathname.startsWith('/escritos') || pathname.startsWith('/en/writing')) return 'Escritos';
+  if (pathname.startsWith('/glosario') || pathname.startsWith('/en/glossary')) return 'Glosario';
   if (pathname.startsWith('/en/')) return 'English';
-  if (pathname.startsWith('/escritos')) return 'Escritos';
-  if (pathname.startsWith('/casos')) return 'Casos';
   return 'Páginas';
 }
 
@@ -197,7 +199,7 @@ for (const file of walk(PUBLIC)) {
 
 pages.sort((a, b) => a.url.localeCompare(b.url));
 
-const groups = ['Inicio', 'Escritos', 'Casos', 'Páginas', 'English'];
+const groups = ['Inicio', 'Servicios', 'Casos', 'Escritos', 'Glosario', 'Páginas', 'English'];
 const lines = [
   '# ' + SITE_TITLE,
   '',
