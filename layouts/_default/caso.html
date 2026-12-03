@@ -31,6 +31,15 @@
       <p>{{ .Params.result_detail }}</p>
     </div>
 
+    {{ $related := first 2 (where .CurrentSection.RegularPages "Permalink" "ne" .Permalink) }}
+    {{ with $related }}
+    <section class="related">
+      <p class="eyebrow">{{ i18n "related" }}</p>
+      <ul class="related-list">
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      </ul>
+    </section>
+    {{ end }}
     <footer class="case-foot">
       {{ with site.GetPage (printf "/%s" site.Params.caseSection) }}
       <a class="back" href="{{ .RelPermalink }}">← {{ i18n "back_to_cases" }}</a>

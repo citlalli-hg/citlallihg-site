@@ -1,64 +1,55 @@
-{{ $og := "img/og.jpg" | absURL }}
-{{ with .Params.cover }}
-  {{ with resources.Get (printf "img/escritos/%s" .) }}
-    {{ $og = (.Fill "1200x630 Center jpg q85").Permalink }}
-  {{ end }}
-{{ end }}
+{{- $desc := or .Description site.Params.description -}}
+{{- $og := "img/og.jpg" | absURL -}}
+{{- with .Params.cover -}}
+  {{- with resources.Get (printf "img/escritos/%s" .) -}}
+    {{- $og = (.Fill "1200x630 Center jpg q85").Permalink -}}
+  {{- end -}}
+{{- end -}}
 
-{{ if eq .Layout "caso" }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": {{ .Title | jsonify | safeJS }},
-  "description": {{ (or .Description site.Params.description) | jsonify | safeJS }},
-  "url": {{ .Permalink | jsonify | safeJS }},
-  "inLanguage": "{{ site.Language.Locale }}",
-  "creator": {
-    "@type": "Person",
-    "name": "Citlalli Hernández",
-    "url": "https://citlallihg.com/sobre-mi/"
-  },
-  "about": {{ .Params.tags | jsonify | safeJS }}
-}
-</script>
-{{ else if .IsPage }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ .Title | jsonify | safeJS }},
-  "description": {{ (or .Description site.Params.description) | jsonify | safeJS }},
-  "datePublished": "{{ .Date.Format "2006-01-02" }}",
-  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}",
-  "inLanguage": "{{ site.Language.Locale }}",
-  "author": {
-    "@type": "Person",
-    "name": "Citlalli Hernández",
-    "url": "https://citlallihg.com/sobre-mi/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Citlalli Hernández"
-  },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": {{ .Permalink | jsonify | safeJS }} },
-  "image": {{ $og | jsonify | safeJS }},
-  "keywords": {{ .Params.temas | jsonify | safeJS }}
-}
-</script>
-{{ else }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Citlalli Hernández",
-  "url": "https://citlallihg.com/",
-  "jobTitle": "Product and UX designer",
-  "sameAs": [
-    {{ site.Params.behance | jsonify | safeJS }},
-    {{ site.Params.medium | jsonify | safeJS }},
-    {{ site.Params.linkedin | jsonify | safeJS }}
-  ]
-}
-</script>
-{{ end }}
+{{- $base := site.BaseURL -}}
+{{- $personID := printf "%s#person" $base -}}
+{{- $websiteID := printf "%s#website" $base -}}
+{{- $jobTitle := cond (eq site.Language.Lang "es") "Diseñadora de producto y UX" "Product and UX designer" -}}
+{{- $knows := cond (eq site.Language.Lang "es") (slice "Diseño de producto" "Investigación de usuarios" "Estrategia de producto" "Diseño de interfaces" "Onboarding" "Métricas de producto") (slice "Product design" "User research" "Product strategy" "Interface design" "Onboarding" "Product metrics") -}}
+{{- $person := dict "@type" "Person" "@id" $personID "name" "Citlalli Hernández" "url" (absURL "sobre-mi/") "image" ("img/og.jpg" | absURL) "jobTitle" $jobTitle "sameAs" (slice site.Params.behance site.Params.medium site.Params.linkedin) "knowsAbout" $knows -}}
+{{- $website := dict "@type" "WebSite" "@id" $websiteID "url" $base "name" site.Title "description" site.Params.description "inLanguage" site.Language.Locale "publisher" (dict "@id" $personID) -}}
+{{- $graph := slice $person $website -}}
+
+{{- if not .IsHome -}}
+  {{- $homeName := cond (eq site.Language.Lang "es") "Inicio" "Home" -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" $homeName "item" site.Home.Permalink) -}}
+  {{- $pos := 1 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if not .IsHome -}}
+      {{- $pos = add $pos 1 -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $pos = add $pos 1 -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end -}}
+
+{{- if .IsPage -}}
+  {{- if eq .Layout "caso" -}}
+    {{- $case := dict "@type" "CreativeWork" "name" .Title "description" $desc "url" .Permalink "inLanguage" site.Language.Locale "creator" (dict "@id" $personID) "image" $og "about" (.Params.tags | default (slice)) "keywords" (.Params.tags | default (slice)) "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) -}}
+    {{- if not .Date.IsZero -}}
+      {{- $case = merge $case (dict "datePublished" (.Date.Format "2006-01-02")) -}}
+    {{- end -}}
+    {{- $graph = $graph | append $case -}}
+  {{- else if in (slice "escritos" "writing") .Section -}}
+    {{- $article := dict "@type" "BlogPosting" "headline" .Title "description" $desc "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "inLanguage" site.Language.Locale "author" (dict "@id" $personID) "publisher" (dict "@id" $personID) "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "image" $og "keywords" (.Params.temas | default (slice)) "articleSection" .CurrentSection.Title "wordCount" .WordCount -}}
+    {{- $graph = $graph | append $article -}}
+  {{- else -}}
+    {{- $ptype := "WebPage" -}}
+    {{- if eq .TranslationKey "about" }}{{ $ptype = "AboutPage" }}{{ end -}}
+    {{- if eq .TranslationKey "contact" }}{{ $ptype = "ContactPage" }}{{ end -}}
+    {{- $pageSchema := dict "@type" $ptype "name" .Title "description" $desc "url" .Permalink "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $websiteID) "about" (dict "@id" $personID) -}}
+    {{- $graph = $graph | append $pageSchema -}}
+  {{- end -}}
+{{- else if .IsSection -}}
+  {{- $sectionSchema := dict "@type" "CollectionPage" "name" .Title "description" $desc "url" .Permalink "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $websiteID) "about" (dict "@id" $personID) -}}
+  {{- $graph = $graph | append $sectionSchema -}}
+{{- end -}}
+
+<script type="application/ld+json">{{ (dict "@context" "https://schema.org" "@graph" $graph) | jsonify | safeJS }}</script>

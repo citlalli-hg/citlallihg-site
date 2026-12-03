@@ -28,6 +28,12 @@ if (!existsSync(ROOT)) {
 }
 
 const files = walk(ROOT);
+
+for (const name of ['llms.txt', 'llms-full.txt']) {
+  const file = join(ROOT, name);
+  if (!existsSync(file)) errors.push('Falta public/' + name + ': ejecuta scripts/generate-llms.mjs.');
+  else if (readFileSync(file, 'utf8').length < 200) errors.push('public/' + name + ' está vacío.');
+}
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
 const rel = (file) => '/' + file.slice(ROOT.length + 1).split('\\').join('/');
 
