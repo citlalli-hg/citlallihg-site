@@ -3,6 +3,7 @@ title: "Product strategy"
 seoTitle: "Product strategy and experimentation · Citlallihg"
 description: "I define what to build and why: hypotheses, metrics and an experiment plan that can run week by week."
 translationKey: "service-strategy"
+translatedAt: 2026-12-03
 layout: "servicio"
 eyebrow: "Service 02"
 order: "02"

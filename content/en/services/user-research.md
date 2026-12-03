@@ -3,6 +3,7 @@ title: "User research"
 seoTitle: "User research for digital products · Citlallihg"
 description: "Interviews, usability tests and analysis to decide with evidence instead of opinions."
 translationKey: "service-research"
+translatedAt: 2026-12-03
 layout: "servicio"
 eyebrow: "Service 01"
 order: "01"

@@ -148,6 +148,17 @@ for (const pair of pairs) {
   const es = pair.es;
   const en = pair.en;
 
+  for (const side of ['es', 'en']) {
+    const stamp = pair[side].meta.translatedAt;
+    if (stamp && !/^\d{4}-\d{2}-\d{2}$/.test(String(stamp))) {
+      errors.push(`${label}: translatedAt inválido en ${side.toUpperCase()} (usa YYYY-MM-DD).`);
+    }
+  }
+
+  if (en.meta.translatedAt && es.meta.date && String(en.meta.translatedAt) < String(es.meta.date)) {
+    warnings.push(`${label}: translatedAt (${en.meta.translatedAt}) es anterior a la fecha del original (${es.meta.date}).`);
+  }
+
   if (pair.key !== 'home' && es.meta.title && es.meta.title === en.meta.title) {
     warnings.push(`${label}: el título en inglés es idéntico al español.`);
   }
