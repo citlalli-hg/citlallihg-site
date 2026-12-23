@@ -31,6 +31,15 @@
       <p>{{ .Params.result_detail }}</p>
     </div>
 
+    {{ with .Params.learnings }}
+    <section class="case-learnings" aria-labelledby="aprendizajes">
+      <h2 id="aprendizajes">{{ i18n "case_learnings" }}</h2>
+      <ul>
+        {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+      </ul>
+    </section>
+    {{ end }}
+
     {{ $related := first 2 (where .CurrentSection.RegularPages "Permalink" "ne" .Permalink) }}
     {{ with $related }}
     <section class="related">
