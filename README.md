@@ -78,7 +78,7 @@ El sitio es bilingüe por defecto: ninguna pieza se publica en un solo idioma.
 ## Contenido
 
 - **Escritos**: artículos en `content/es/escritos` y `content/en/writing`, con portada, temas y traducción emparejada.
-- **Casos**: tres casos de producto en `content/es/casos` y `content/en/work`, con rol, métodos, resultado y enlace a Behance.
+- **Casos**: casos de producto y UX en `content/es/casos` y `content/en/work`, con rol, métodos, resultado y enlace a Behance.
 - **Páginas**: inicio, sobre mí, contacto y 404, en los dos idiomas.
 
 ## Sistema de diseño
