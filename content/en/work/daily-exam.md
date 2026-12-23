@@ -7,6 +7,10 @@ tags: ["Interviews", "Surveys", "Product analytics", "Gamification"]
 result: "+2 pp"
 result_label: "sustained retention increase"
 result_detail: "A sustained two-percentage-point increase in user retention, and a higher conversion rate to Premium."
+learnings:
+  - "**Understand before designing.** Taking the time to truly know the user is the best investment."
+  - "**A plan that can move.** An inflexible plan can cost a lot of effort at a very high risk."
+  - "**Feeling the progress.** People came back when they had a motivation, could tell they were learning, and had fun."
 behance: "https://www.behance.net/gallery/257426017/Product-Strategy-Gamification-for-a-Language-App"
 translationKey: "examen-diario"
 layout: caso

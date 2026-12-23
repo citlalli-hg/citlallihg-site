@@ -174,6 +174,10 @@ for (const pair of pairs) {
     if (pair.type === 'article') errors.push(message); else warnings.push(message);
   }
 
+  const lEs = (es.meta.learnings || []).length;
+  const lEn = (en.meta.learnings || []).length;
+  if (lEs !== lEn) errors.push(`${label}: ${lEs} aprendizajes en ES y ${lEn} en EN.`);
+
   const iEs = images(es.body).join('|');
   const iEn = images(en.body).join('|');
   if (iEs !== iEn) errors.push(`${label}: las imágenes no coinciden entre idiomas.`);
