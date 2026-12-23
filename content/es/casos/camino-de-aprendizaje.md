@@ -27,4 +27,12 @@ Definir la visión del camino de aprendizaje y convertirla, con diseño, ingenie
 
 ## Acción
 
-Mapeé la ruta completa en alto nivel y en detalle, y la probamos con prototipos de baja fidelidad. El usuario elige sus series y, en cada hito, sus tipos de lección; el camino ajusta la dificultad, arma la lección Boss con los ejercicios del bloque y desbloquea pruebas y medallas.
+Mapeé la ruta completa en alto nivel y en detalle, y la probamos con prototipos de baja fidelidad.
+
+{{< img src="camino-de-aprendizaje/prototipos.png" alt="Ocho wireframes en orden: elegir profesión, ver el plan, mapa de lecciones, lección con escena, estrellas y punto a mejorar, prueba desbloqueada, lección Boss y medalla." caption="Del onboarding a la primera medalla, en baja fidelidad." >}}
+
+El usuario elige sus series y, en cada hito, sus tipos de lección; el camino ajusta la dificultad, arma la lección Boss con los ejercicios del bloque y desbloquea pruebas y medallas.
+
+{{< img src="camino-de-aprendizaje/camino.png" alt="Tres pantallas: el mapa del camino en baja fidelidad, el diseño final con series como lecciones y nivel Basic A0, y el dashboard en baja fidelidad." caption="Del wireframe al camino: cada lección es una serie que el usuario eligió." >}}
+
+{{< img src="camino-de-aprendizaje/dashboard.png" alt="Tres wireframes del dashboard: el resumen con nivel y habilidades en porcentajes, los niveles de inglés de principiante a avanzado, y los certificados ganados y por ganar." caption="El dashboard muestra lo aprendido y lo que falta." >}}
