@@ -3,6 +3,15 @@ title: "A design system that works offline"
 description: "One set of parts for an app that localizes films into new languages, block by block and with no internet."
 role: "UX Lead Designer · Confidential client"
 year: "Published in 2024"
+product: "Film localization app · Android tablet and phone"
+scope:
+  - "Design tokens"
+  - "Component library"
+  - "Templates and pages"
+  - "Review workflow"
+particulars:
+  - "Works offline"
+  - "Interface in Arabic, right to left, and Indic languages"
 tags: ["Atomic Design", "Interface audit", "Design tokens", "Agile sprints"]
 result: "6 stages"
 result_label: "of review with a single panel"

@@ -3,6 +3,15 @@ title: "Un sistema de diseño que funciona sin conexión"
 description: "Un solo juego de piezas para una app que adapta películas a nuevos idiomas, bloque por bloque y sin internet."
 role: "UX Lead Designer · Cliente confidencial"
 year: "Publicado en 2024"
+product: "App de localización de películas · Tablet y teléfono Android"
+scope:
+  - "Design tokens"
+  - "Biblioteca de componentes"
+  - "Plantillas y páginas"
+  - "Flujo de revisión"
+particulars:
+  - "Funciona sin conexión"
+  - "Interfaz en árabe, de derecha a izquierda, e idiomas índicos"
 tags: ["Atomic Design", "Auditoría de interfaz", "Design tokens", "Sprints ágiles"]
 result: "6 etapas"
 result_label: "de revisión con un mismo panel"
