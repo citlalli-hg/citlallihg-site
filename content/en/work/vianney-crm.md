@@ -4,9 +4,13 @@ description: "A platform for Vianney's direct sales network, made for sellers wi
 role: "Lead UX Designer · Vianney"
 year: "12 months"
 tags: ["Interviews", "User persona", "Consumer journey", "Task flow", "Beta testing"]
-result: "2.1M"
-result_label: "users in one year"
-result_detail: "The project reached 7 million people and achieved a 30% conversion rate."
+result: "One place"
+result_label: "to sell, learn and run the business"
+result_detail: "Sellers have their orders, offers and training at hand. Each business center starts the day knowing what needs attention, and national management can see the work of the whole network."
+learnings:
+  - "**Selling is about relationships.** Sales started with a direct request, a “tanda” (a group savings circle), a gift, or something shared with friends."
+  - "**Independence is the motivation.** They wanted a business of their own and financial stability, with tracking and constant communication."
+  - "**Start from what they already do.** They found clients on social media and sold through posts. The CRM had to build on those habits."
 behance: "https://www.behance.net/gallery/257638223/Vianney-CRM-UX-Case-Study"
 translationKey: "vianney-crm"
 translatedAt: 2026-12-23
