@@ -3,6 +3,15 @@ title: "Un CRM para vender, aprender y llevar el negocio"
 description: "Una plataforma para la red de venta directa de Vianney, hecha para vendedoras con pocas horas al día y poca experiencia digital."
 role: "Lead UX Designer · Vianney"
 year: "12 meses"
+product: "CRM para venta directa · Tablet y web"
+scope:
+  - "CRM multiplataforma"
+  - "Catálogo y revista digitales"
+  - "Decorador virtual"
+  - "Estrategia de contenido"
+particulars:
+  - "Tres perfiles: vendedora, centro de negocios y dirección nacional"
+  - "Usuarias con poca experiencia digital"
 tags: ["Entrevistas", "User persona", "Consumer journey", "Task flow", "Beta testing"]
 result: "Un solo lugar"
 result_label: "para vender, aprender y llevar el negocio"

@@ -3,6 +3,15 @@ title: "One CRM to sell, learn and run the business"
 description: "A platform for Vianney's direct sales network, made for sellers with few hours a day and little digital experience."
 role: "Lead UX Designer · Vianney"
 year: "12 months"
+product: "Direct sales CRM · Tablet and web"
+scope:
+  - "Multiplatform CRM"
+  - "Digital catalog and magazine"
+  - "Virtual decorator"
+  - "Content strategy"
+particulars:
+  - "Three profiles: seller, business center and national management"
+  - "Users with little digital experience"
 tags: ["Interviews", "User persona", "Consumer journey", "Task flow", "Beta testing"]
 result: "One place"
 result_label: "to sell, learn and run the business"
