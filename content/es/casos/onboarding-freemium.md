@@ -3,6 +3,15 @@ title: "Un onboarding freemium optimizado pantalla por pantalla"
 description: "Un ritual semanal de A/B tests que reemplazó el gran rediseño y optimizó el onboarding pantalla por pantalla."
 role: "Head of Product · Wordbox English"
 year: "2024–2025"
+product: "App móvil para aprender inglés · iOS y Android"
+scope:
+  - "Flujo de onboarding"
+  - "Primer paywall"
+  - "Inicio de la prueba gratis"
+particulars:
+  - "Modelo freemium"
+  - "Suscripción o pago único de por vida"
+  - "Cifras de conversión confidenciales"
 tags: ["Revisión semanal del funnel", "A/B testing", "Remote Config", "Iteración rápida"]
 result: "1 por semana"
 result_label: "ciclo de mejora, una pantalla a la vez"

@@ -3,6 +3,15 @@ title: "Un examen diario que dio a los estudiantes una razón para volver"
 description: "Rediseñamos la razón para volver cada día: un examen gamificado que subió la retención dos puntos."
 role: "Head of Product · Wordbox English"
 year: "2024–2025"
+product: "App móvil para aprender inglés · iOS y Android"
+scope:
+  - "Examen diario"
+  - "Sistema de 14 hitos"
+  - "Formatos y recompensas"
+  - "MVP e iteraciones"
+particulars:
+  - "Contenido real de series"
+  - "Un examen nuevo cada 24 horas"
 tags: ["Entrevistas", "Encuestas", "Analítica de producto", "Gamificación"]
 result: "+2 pp"
 result_label: "de retención sostenida"
