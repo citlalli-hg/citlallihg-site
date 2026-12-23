@@ -4,14 +4,6 @@ description: "Un camino de aprendizaje que se adapta al nivel, las series y las 
 role: "Head of Product · Wordbox English"
 year: "2024–2025"
 product: "App móvil para aprender inglés · iOS y Android"
-scope:
-  - "Camino de aprendizaje"
-  - "Tipos de lección"
-  - "Recompensas y medallas"
-  - "Dashboard de aprendizaje"
-particulars:
-  - "El usuario elige series y tipos de lección"
-  - "La dificultad crece por bloques"
 tags: ["Mapas de alto nivel y de detalle", "Prototipos de baja fidelidad", "Iteraciones"]
 result: "1 camino"
 result_label: "que se siente distinto para cada estudiante"
