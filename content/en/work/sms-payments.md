@@ -7,6 +7,10 @@ tags: ["Interviews", "Journey", "Prototyping", "Testing"]
 result: "8 days"
 result_label: "of automated messages, until the person gets paid"
 result_detail: "A scheduled sequence replaced manual sending and follow-up calls. If nobody responds, a paper check goes out on day 8."
+learnings:
+  - "**The message is the product.** A digital payment only works if people trust the message that brings it."
+  - "**Proof, not promises.** Real order data turned a suspicious text into a message from someone they know."
+  - "**Always offer a way out.** Being able to say no, or ask for a check, builds trust too."
 behance: "https://www.behance.net/gallery/257640629/Payments-by-SMS-People-Trust-UX-Case-Study"
 translationKey: "pagos-por-sms"
 translatedAt: 2026-12-23

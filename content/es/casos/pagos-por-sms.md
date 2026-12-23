@@ -7,6 +7,10 @@ tags: ["Entrevistas", "Journey", "Prototipado", "Pruebas"]
 result: "8 días"
 result_label: "de mensajes automáticos, hasta que la persona cobra"
 result_detail: "Una secuencia programada reemplazó el envío manual y las llamadas de seguimiento. Si nadie responde, el día 8 sale un cheque en papel."
+learnings:
+  - "**El mensaje es el producto.** Un pago digital solo funciona si la gente confía en el mensaje que lo trae."
+  - "**Pruebas, no promesas.** Los datos reales de la orden convirtieron un texto sospechoso en un mensaje de alguien conocido."
+  - "**Siempre una salida.** Poder decir que no, o pedir un cheque, también construye confianza."
 behance: "https://www.behance.net/gallery/257640629/Payments-by-SMS-People-Trust-UX-Case-Study"
 translationKey: "pagos-por-sms"
 layout: caso
