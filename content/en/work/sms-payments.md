@@ -3,6 +3,16 @@ title: "A payment text people actually trust"
 description: "People ignored payment texts because they looked like scams. I redesigned the product around an SMS sequence that carries real data."
 role: "Senior UX · Fintech company (confidential)"
 year: "Published in 2026"
+product: "Fintech payments platform · Web console and mobile web"
+scope:
+  - "SMS automation"
+  - "Payment console"
+  - "Payee flow on the phone"
+particulars:
+  - "No app to install"
+  - "Two-step verification"
+  - "No bank data stored"
+  - "Paper check as a fallback"
 tags: ["Interviews", "Journey", "Prototyping", "Testing"]
 result: "8 days"
 result_label: "of automated messages, until the person gets paid"

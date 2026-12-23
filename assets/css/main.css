@@ -951,7 +951,9 @@ body.menu-open { overflow: hidden; }
   text-transform: uppercase;
 }
 
-.case-facts dd { margin: 0 0 var(--space-4); font-size: 0.875rem; line-height: 1.5; }
+.case-facts dt:not(:first-child) { margin-top: var(--space-5); }
+
+.case-facts dd { margin: 0 0 var(--space-1); font-size: 0.875rem; line-height: 1.5; }
 
 .case-link {
   display: inline-flex;
