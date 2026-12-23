@@ -28,7 +28,7 @@ const PAGES = [
 
 const REQUIRED = {
   article: ['title', 'description', 'date', 'translationKey'],
-  case: ['title', 'description', 'role', 'year', 'tags', 'result', 'result_label', 'result_detail', 'translationKey'],
+  case: ['title', 'description', 'role', 'year', 'product', 'scope', 'tags', 'result', 'result_label', 'result_detail', 'translationKey'],
   service: ['title', 'description', 'deliverables', 'translationKey'],
   page: ['title', 'description', 'translationKey'],
   index: ['title']
@@ -174,9 +174,11 @@ for (const pair of pairs) {
     if (pair.type === 'article') errors.push(message); else warnings.push(message);
   }
 
-  const lEs = (es.meta.learnings || []).length;
-  const lEn = (en.meta.learnings || []).length;
-  if (lEs !== lEn) errors.push(`${label}: ${lEs} aprendizajes en ES y ${lEn} en EN.`);
+  for (const [field, name] of [['learnings', 'aprendizajes'], ['scope', 'puntos de alcance'], ['particulars', 'particularidades']]) {
+    const nEs = (es.meta[field] || []).length;
+    const nEn = (en.meta[field] || []).length;
+    if (nEs !== nEn) errors.push(`${label}: ${nEs} ${name} en ES y ${nEn} en EN.`);
+  }
 
   const iEs = images(es.body).join('|');
   const iEn = images(en.body).join('|');
