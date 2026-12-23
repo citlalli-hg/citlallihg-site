@@ -4,15 +4,6 @@ description: "La gente ignoraba los mensajes de pago porque parecían fraude. Re
 role: "Senior UX · Empresa fintech (confidencial)"
 year: "Publicado en 2026"
 product: "Plataforma fintech de pagos · Consola web y web móvil"
-scope:
-  - "Automatización de SMS"
-  - "Consola de pagos"
-  - "Flujo de cobro en el teléfono"
-particulars:
-  - "Sin instalar una app"
-  - "Verificación en dos pasos"
-  - "No guarda datos bancarios"
-  - "Cheque en papel como alternativa"
 tags: ["Entrevistas", "Journey", "Prototipado", "Pruebas"]
 result: "8 días"
 result_label: "de mensajes automáticos, hasta que la persona cobra"

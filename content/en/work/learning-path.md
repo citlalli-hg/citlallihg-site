@@ -4,14 +4,6 @@ description: "A learning path that adapts to each learner's level, shows and goa
 role: "Head of Product · Wordbox English"
 year: "2024–2025"
 product: "English learning mobile app · iOS and Android"
-scope:
-  - "Learning path"
-  - "Lesson types"
-  - "Rewards and medals"
-  - "Learning dashboard"
-particulars:
-  - "Users pick their shows and lesson types"
-  - "Difficulty grows block by block"
 tags: ["High-level and detail mapping", "Low-fidelity prototypes", "Iterations"]
 result: "1 path"
 result_label: "that feels different for every learner"

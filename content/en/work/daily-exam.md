@@ -4,14 +4,6 @@ description: "We redesigned the reason to come back every day: a gamified exam t
 role: "Head of Product · Wordbox English"
 year: "2024–2025"
 product: "English learning mobile app · iOS and Android"
-scope:
-  - "Daily exam"
-  - "System of 14 milestones"
-  - "Formats and rewards"
-  - "MVP and iterations"
-particulars:
-  - "Real content from TV shows"
-  - "A new exam every 24 hours"
 tags: ["Interviews", "Surveys", "Product analytics", "Gamification"]
 result: "+2 pp"
 result_label: "sustained retention increase"
