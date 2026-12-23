@@ -1,7 +1,10 @@
 {{ $src := .Get "src" }}
 {{ $alt := .Get "alt" | default "" }}
 {{ $caption := .Get "caption" }}
-{{ with resources.Get (printf "img/escritos/%s" $src) }}
+{{ $img := resources.Get (printf "img/escritos/%s" $src) }}
+{{ if not $img }}{{ $img = resources.Get (printf "img/casos/%s" $src) }}{{ end }}
+{{ if not $img }}{{ errorf "img: no existe %q en assets/img/escritos ni assets/img/casos (%s)" $src .Page.File.Path }}{{ end }}
+{{ with $img }}
   {{ $large := .Resize "1024x webp q82" }}
   {{ $small := .Resize "720x webp q82" }}
   <figure class="figure">
