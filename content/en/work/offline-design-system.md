@@ -7,6 +7,10 @@ tags: ["Atomic Design", "Interface audit", "Design tokens", "Agile sprints"]
 result: "6 stages"
 result_label: "of review with a single panel"
 result_detail: "Draft, script and review modes share tokens and components. Every block shows its stage, who acts next and what is locked."
+learnings:
+  - "**One panel, many stages.** Every review stage is a variant of the same part, not a copy."
+  - "**Design for no connection.** Saved, synced or locked: the state is always shown, never assumed."
+  - "**Document as you build.** Sprint reports made it clear which parts were ready for development."
 behance: "https://www.behance.net/gallery/215026203/Atomic-Design-System-for-an-Offline-Localization-App"
 translationKey: "sistema-de-diseno-offline"
 translatedAt: 2026-12-23

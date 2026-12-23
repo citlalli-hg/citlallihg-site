@@ -7,6 +7,10 @@ tags: ["Atomic Design", "Auditoría de interfaz", "Design tokens", "Sprints ági
 result: "6 etapas"
 result_label: "de revisión con un mismo panel"
 result_detail: "Los modos de borrador, guion y revisión comparten tokens y componentes. Cada bloque muestra su etapa, quién sigue y qué está bloqueado."
+learnings:
+  - "**Un panel, muchas etapas.** Cada etapa de revisión es una variante de la misma pieza, no una copia."
+  - "**Diseñar para cuando no hay conexión.** Guardado, sincronizado o bloqueado: el estado siempre se muestra, nunca se supone."
+  - "**Documentar mientras se construye.** Los reportes de cada sprint dejaron claro qué partes estaban listas para desarrollo."
 behance: "https://www.behance.net/gallery/215026203/Atomic-Design-System-for-an-Offline-Localization-App"
 translationKey: "sistema-de-diseno-offline"
 layout: caso
