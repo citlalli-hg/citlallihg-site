@@ -15,6 +15,18 @@
     <div class="case-grid">
       <aside class="case-facts">
         <dl>
+          {{ with .Params.product }}
+          <dt>{{ i18n "case_product" }}</dt>
+          <dd>{{ . }}</dd>
+          {{ end }}
+          {{ with .Params.scope }}
+          <dt>{{ i18n "case_scope" }}</dt>
+          {{ range . }}<dd>{{ . }}</dd>{{ end }}
+          {{ end }}
+          {{ with .Params.particulars }}
+          <dt>{{ i18n "case_particulars" }}</dt>
+          {{ range . }}<dd>{{ . }}</dd>{{ end }}
+          {{ end }}
           <dt>{{ i18n "case_methods" }}</dt>
           <dd>{{ delimit .Params.tags ", " }}</dd>
         </dl>
@@ -30,6 +42,15 @@
       <span>{{ .Params.result_label }}</span>
       <p>{{ .Params.result_detail }}</p>
     </div>
+
+    {{ with .Params.learnings }}
+    <section class="case-learnings" aria-labelledby="aprendizajes">
+      <h2 id="aprendizajes">{{ i18n "case_learnings" }}</h2>
+      <ul>
+        {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+      </ul>
+    </section>
+    {{ end }}
 
     {{ $related := first 2 (where .CurrentSection.RegularPages "Permalink" "ne" .Permalink) }}
     {{ with $related }}
