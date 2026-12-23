@@ -7,6 +7,10 @@ tags: ["High-level and detail mapping", "Low-fidelity prototypes", "Iterations"]
 result: "1 path"
 result_label: "that feels different for every learner"
 result_detail: "The user decides what to learn, and the path decides how hard it gets. A dashboard brings together their English level, skills and certificates."
+learnings:
+  - "**Content is the product.** The path is only as good as what's inside it. Filling it was the biggest challenge."
+  - "**Small rewards, every day.** They keep people moving, and medals give them a reason to finish."
+  - "**Progress they can use.** Learners stay when they see real progress, in a language they can put to use."
 behance: "https://www.behance.net/gallery/257430285/Gamified-Learning-Path-Design"
 translationKey: "camino-de-aprendizaje"
 layout: caso

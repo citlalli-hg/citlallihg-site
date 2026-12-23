@@ -7,6 +7,10 @@ tags: ["Weekly funnel review", "A/B testing", "Remote Config", "Rapid iteration"
 result: "1 a week"
 result_label: "improvement loop, one screen at a time"
 result_detail: "A weekly ritual that replaced the big redesign, and an honest paywall with the close option always visible."
+learnings:
+  - "**One screen at a time.** A simple weekly ritual beats a big redesign: small changes, measured, add up."
+  - "**Value first, then price.** The first paywall is where the two meet. Every screen before it builds that value."
+  - "**Hypotheses, not opinions.** Remote Config let us test ideas without waiting for a new release, and users decided what worked."
 behance: "https://www.behance.net/gallery/257427819/Freemium-Onboarding-Paywall-Optimization"
 translationKey: "onboarding-freemium"
 layout: caso
