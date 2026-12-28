@@ -121,7 +121,7 @@ Ejecutar en este orden y anotar el resultado:
 
 ```powershell
 # 1. Respuesta y tipografía
-curl.exe -sSL https://citlallihg.com/ | Select-String "Instrument Sans|Bricolage"
+curl.exe -sSL https://citlallihg.com/ | Select-String "apus-regular"
 
 # 2. Robots e indexación
 curl.exe -sSL https://citlallihg.com/robots.txt
@@ -137,7 +137,7 @@ foreach ($p in "/", "/en/", "/escritos/", "/casos/", "/sobre-mi/", "/contacto/",
 
 Comprobaciones en navegador:
 
-- [ ] La portada muestra «Diseño con sentido.» en Bricolage y el cuerpo en Instrument Sans 16.
+- [ ] La portada muestra «Diseño con sentido.» en Apus Bold y el cuerpo en Apus Regular 16.
 - [ ] `/robots.txt` permite el rastreo y apunta a `https://citlallihg.com/sitemap.xml`.
 - [ ] El sitemap incluye `/es/sitemap.xml` y `/en/sitemap.xml` con `hreflang`.
 - [ ] Las páginas llevan `index,follow` y canonical a `https://citlallihg.com`.
