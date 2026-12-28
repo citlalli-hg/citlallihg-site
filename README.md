@@ -85,7 +85,7 @@ El sitio es bilingüe por defecto: ninguna pieza se publica en un solo idioma.
 
 El sitio sigue [docs/diseno/DESIGN.md](docs/diseno/DESIGN.md):
 
-- **Tipografía**: Bricolage Grotesque para display, títulos y cifras; Instrument Sans para cuerpo; JetBrains Mono para etiquetas.
+- **Tipografía**: Apus, la tipografía propia de Citlallihg: Bold para títulos y cifras, Regular para cuerpo e Italic para títulos de obras; JetBrains Mono para etiquetas. Los archivos están en `static/fonts/` y no se pueden reutilizar fuera del sitio (`LICENCIA-APUS.txt`).
 - **Color**: tokens claros y oscuros, un solo acento carmesí y bandas índigo para aperturas y contacto.
 - **Marca**: los SVG oficiales viven en `static/img/marca/`; el header y el cierre usan la variante pequeña y cambian a blanco en tema oscuro.
 - **Interacción**: visor de imágenes a pantalla completa, menú móvil, filtros del índice y detección de idioma del navegador.
@@ -113,6 +113,7 @@ node scripts/check-traduccion.mjs
 
 ## Historial
 
+- **27 dic 2026** — El sitio adopta Apus, la tipografía propia, en lugar de Bricolage Grotesque e Instrument Sans.
 - **2 dic 2026** — El sitio adopta el sistema de diseño: Bricolage Grotesque, Instrument Sans y JetBrains Mono; tokens de color claros y oscuros; logos oficiales en `static/img/marca/`; visor de imágenes; detección de idioma del navegador; ajustes de chips y botones.
 - **1 dic 2026** — Reconstrucción del sitio en Hugo: dos idiomas, escritos, casos, SEO, analítica, revisión por pull request y despliegue a staging.
 
