@@ -34,17 +34,19 @@ Editorial, claro y estructurado. Fondo blanco o lavanda muy suave, títulos índ
 
 | Estilo | Familia | Tamaño / interlínea | Peso | Uso |
 | --- | --- | --- | --- | --- |
-| `display-xl` | Bricolage Grotesque | 64 / 0.95, −0.035em | 800 | Portada |
-| `display-lg` | Bricolage Grotesque | 44 / 1, −0.03em | 800 | Título de documento |
-| `metric` | Bricolage Grotesque | 56 / 1, −0.03em | 800 | Cifra de prueba |
-| `h1` | Bricolage Grotesque | 32 / 1.1, −0.02em | 700 | Título de página |
-| `h2` | Bricolage Grotesque | 24 / 1.2 | 700 | Sección |
-| `h3` | Bricolage Grotesque | 18 / 1.3 | 600 | Subtítulo |
-| `body` | Instrument Sans | 16 / 1.6 | 400 | Cuerpo |
-| `body-sm` | Instrument Sans | 14 / 1.5 | 400 | Notas, celdas |
-| `caption` | Instrument Sans | 12 / 1.4 | 500 | Pies |
+| `display-xl` | Apus Bold | 64 / 0.95, −0.012em | 700 | Portada |
+| `display-lg` | Apus Bold | 44 / 1, −0.01em | 700 | Título de documento |
+| `metric` | Apus Bold | 56 / 1, −0.01em | 700 | Cifra de prueba |
+| `h1` | Apus Bold | 32 / 1.1, −0.007em | 700 | Título de página |
+| `h2` | Apus Bold | 24 / 1.2 | 700 | Sección |
+| `h3` | Apus Bold | 18 / 1.3 | 700 | Subtítulo |
+| `body` | Apus Regular | 16 / 1.6 | 400 | Cuerpo |
+| `body-sm` | Apus Regular | 14 / 1.5 | 400 | Notas, celdas |
+| `caption` | Apus Regular | 12 / 1.4 | 400 | Pies |
 | `eyebrow` | JetBrains Mono | 12 / 1.3, +0.08em, mayúsculas | 500 | Etiqueta de sección |
 | `data-label` | JetBrains Mono | 13 / 1.4 | 500 | Horas, montos |
+
+Apus es la tipografía propia de Citlallihg y tiene cuatro fuentes: Regular 400, Italic, Bold 700 y Bold Italic. No hay pesos intermedios. Los títulos de obras van en itálica. En la web se sirve desde `static/fonts/`; el dibujo vive en el repositorio `apus`.
 
 Impresión: multiplica por 0.75 para pasar de px a pt (`body` = 12 pt en presentación, 10.5–11 pt en documento carta).
 
@@ -97,7 +99,7 @@ Plano. Superficies (`surface` → `surface-soft` → `surface-band`) y espacio c
 
 ## 9. Guía para agentes
 
-Referencia rápida: fondo `#FFFFFF`, panel `#F2F5FA`, títulos `#2D235E`, cuerpo `#1B1630`, secundario `#5B5670`, acento `#E01D47` (texto pequeño `#B8123B`), banda `#2D235E` con texto blanco y etiquetas `#FDB3C5`. Display Bricolage Grotesque 800, cuerpo Instrument Sans 400, etiquetas JetBrains Mono 500 en mayúsculas.
+Referencia rápida: fondo `#FFFFFF`, panel `#F2F5FA`, títulos `#2D235E`, cuerpo `#1B1630`, secundario `#5B5670`, acento `#E01D47` (texto pequeño `#B8123B`), banda `#2D235E` con texto blanco y etiquetas `#FDB3C5`. Títulos Apus Bold 700, cuerpo Apus Regular 400, etiquetas JetBrains Mono 500 en mayúsculas.
 
 Prompts listos:
 
