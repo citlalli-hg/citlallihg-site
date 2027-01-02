@@ -46,7 +46,7 @@ Editorial, claro y estructurado. Fondo blanco o lavanda muy suave, títulos índ
 | `eyebrow` | JetBrains Mono | 12 / 1.3, +0.08em, mayúsculas | 500 | Etiqueta de sección |
 | `data-label` | JetBrains Mono | 13 / 1.4 | 500 | Horas, montos |
 
-Apus es la tipografía propia de Citlallihg y tiene cuatro fuentes: Regular 400, Italic, Bold 700 y Bold Italic. No hay pesos intermedios. Los títulos de obras van en itálica. En la web se sirve desde `static/fonts/`; el dibujo vive en el repositorio `apus`.
+Apus es la tipografía propia de Citlallihg. El sitio usa cuatro de sus fuentes: Regular 400, Italic, Bold 700 y Bold Italic, sin pesos intermedios. Los títulos de obras van en itálica. En la web se sirve desde `static/fonts/`; el dibujo vive en el repositorio `apus`.
 
 Impresión: multiplica por 0.75 para pasar de px a pt (`body` = 12 pt en presentación, 10.5–11 pt en documento carta).
 
