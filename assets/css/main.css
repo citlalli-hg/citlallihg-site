@@ -1,14 +1,14 @@
 /* Apus — tipografía propia de Citlallihg (en desarrollo). Cuatro fuentes: Regular 400 y Bold 700, con sus itálicas */
 @font-face {
   font-family: "Apus";
-  src: url("/fonts/apus-regular-004.woff2") format("woff2");
+  src: url("/fonts/apus-regular-004b.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Apus";
-  src: url("/fonts/apus-italic-004.woff2") format("woff2");
+  src: url("/fonts/apus-italic-004b.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
