@@ -1,30 +1,38 @@
-/* Apus — tipografía propia de Citlallihg (en desarrollo). Cuatro fuentes: Regular 400 y Bold 700, con sus itálicas */
+/* Apus — tipografía propia de Citlallihg (en desarrollo). Serif: Regular 400 y Bold 700, con sus itálicas.
+   Sans: Medium 500, para etiquetas, botones y navegación */
 @font-face {
   font-family: "Apus";
-  src: url("/fonts/apus-regular-004b.woff2") format("woff2");
+  src: url("/fonts/apus-regular-004c.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Apus";
-  src: url("/fonts/apus-italic-004b.woff2") format("woff2");
+  src: url("/fonts/apus-italic-004c.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "Apus";
-  src: url("/fonts/apus-bold-004.woff2") format("woff2");
+  src: url("/fonts/apus-bold-004c.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Apus";
-  src: url("/fonts/apus-bolditalic-004.woff2") format("woff2");
+  src: url("/fonts/apus-bolditalic-004c.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Apus Sans";
+  src: url("/fonts/apus-sans-medium-001.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -74,7 +82,8 @@
 
   --font-display: "Apus", Georgia, "Times New Roman", serif;
   --font-body: "Apus", Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Apus Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --wrap: 1120px;
   --prose: 42rem;
@@ -155,7 +164,7 @@ a { color: inherit; }
   padding: var(--space-3) var(--space-4);
   background: var(--surface-band);
   color: var(--on-band);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -177,7 +186,7 @@ a { color: inherit; }
 .menu-num,
 .footer-note,
 .hero-date {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 
@@ -269,7 +278,7 @@ a { color: inherit; }
   min-height: 44px;
   padding: 0 var(--space-3);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -295,7 +304,7 @@ a { color: inherit; }
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--heading);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -345,7 +354,7 @@ body.menu-open { overflow: hidden; }
   border: 0;
   background: transparent;
   color: inherit;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -413,7 +422,7 @@ body.menu-open { overflow: hidden; }
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -430,7 +439,7 @@ body.menu-open { overflow: hidden; }
 .menu-social a:hover { color: var(--on-band); text-decoration: underline; text-underline-offset: 4px; }
 
 .menu-lang {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -576,7 +585,7 @@ body.menu-open { overflow: hidden; }
   border-radius: 4px;
   background: var(--btn-bg);
   color: var(--btn-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -613,7 +622,7 @@ body.menu-open { overflow: hidden; }
 }
 
 .label-link {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -697,7 +706,7 @@ body.menu-open { overflow: hidden; }
 .feature-kicker {
   margin: 0 0 var(--space-3);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -729,7 +738,7 @@ body.menu-open { overflow: hidden; }
 
 .feature-link {
   color: var(--accent-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -838,7 +847,7 @@ body.menu-open { overflow: hidden; }
   align-items: center;
   min-height: 44px;
   color: var(--accent-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -990,7 +999,7 @@ body.menu-open { overflow: hidden; }
   align-items: center;
   min-height: 44px;
   color: var(--accent-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -1021,7 +1030,7 @@ body.menu-open { overflow: hidden; }
   display: block;
   margin-top: var(--space-2);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -1095,7 +1104,7 @@ body.menu-open { overflow: hidden; }
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -1125,7 +1134,7 @@ body.menu-open { overflow: hidden; }
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -1138,7 +1147,7 @@ body.menu-open { overflow: hidden; }
 .index-count {
   margin: 0 0 var(--space-2);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -1161,7 +1170,7 @@ body.menu-open { overflow: hidden; }
 .row-num {
   padding-top: var(--space-1);
   color: var(--accent-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -1201,7 +1210,7 @@ body.menu-open { overflow: hidden; }
 .row-arrow {
   padding-top: var(--space-1);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 1rem;
   transition: transform 140ms ease, color 140ms ease;
 }
@@ -1297,7 +1306,7 @@ body.menu-open { overflow: hidden; }
 .footer-label {
   margin: 0 0 var(--space-3);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -1340,7 +1349,7 @@ body.menu-open { overflow: hidden; }
 .footer-note {
   margin: 0;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -1511,7 +1520,7 @@ body.menu-open { overflow: hidden; }
   border-radius: var(--radius-pill);
   background: var(--surface-band);
   color: var(--on-band);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1;
   opacity: 0;
@@ -1564,7 +1573,7 @@ body.menu-open { overflow: hidden; }
 .lightbox-count {
   margin: 0;
   color: var(--on-band-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
 }
@@ -1581,7 +1590,7 @@ body.menu-open { overflow: hidden; }
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--on-band);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -1631,7 +1640,7 @@ body.menu-open { overflow: hidden; }
   border-radius: var(--radius-pill);
   background: rgba(11, 9, 22, 0.65);
   color: var(--on-band);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 1rem;
   cursor: pointer;
   transform: translateY(-50%);
@@ -1708,7 +1717,7 @@ body.lightbox-open { overflow: hidden; }
   border-radius: 4px;
   background: transparent;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -1736,7 +1745,7 @@ body.lightbox-open { overflow: hidden; }
   border-radius: 4px;
   background: transparent;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -1764,7 +1773,7 @@ body.lightbox-open { overflow: hidden; }
   border: 0;
   background: none;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.875rem;
   cursor: pointer;
 }
@@ -1903,10 +1912,10 @@ html.a11y-motion *::after { animation: none !important; transition: none !import
 }
 
 .service-card:hover { border-color: var(--heading); background: var(--surface-soft); }
-.service-num { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--accent-ink); }
+.service-num { font-family: var(--font-sans); font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--accent-ink); }
 .service-card h2 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: var(--heading); }
 .service-card p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
-.service-more { margin-top: auto; padding-top: var(--space-2); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
+.service-more { margin-top: auto; padding-top: var(--space-2); font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
 
 .service-layout {
   display: grid;
