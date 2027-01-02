@@ -85,7 +85,7 @@ El sitio es bilingüe por defecto: ninguna pieza se publica en un solo idioma.
 
 El sitio sigue [docs/diseno/DESIGN.md](docs/diseno/DESIGN.md):
 
-- **Tipografía**: Apus, la tipografía propia de Citlallihg: Bold para títulos y cifras, Regular para cuerpo e Italic para títulos de obras; JetBrains Mono para etiquetas. Los archivos están en `static/fonts/` y no se pueden reutilizar fuera del sitio (`LICENCIA-APUS.txt`).
+- **Tipografía**: Apus, la tipografía propia de Citlallihg: Apus Serif Bold para títulos y cifras; Apus Sans Regular para cuerpo, con Italic para títulos de obras, y Medium para etiquetas, botones y navegación. Los archivos están en `static/fonts/` y no se pueden reutilizar fuera del sitio (`LICENCIA-APUS.txt`).
 - **Color**: tokens claros y oscuros, un solo acento carmesí y bandas índigo para aperturas y contacto.
 - **Marca**: los SVG oficiales viven en `static/img/marca/`; el header y el cierre usan la variante pequeña y cambian a blanco en tema oscuro.
 - **Interacción**: visor de imágenes a pantalla completa, menú móvil, filtros del índice y detección de idioma del navegador.
@@ -113,6 +113,7 @@ node scripts/check-traduccion.mjs
 
 ## Historial
 
+- **2 ene 2027** — Prueba con las dos familias: Apus Sans lleva el cuerpo (Regular) y, en lugar de JetBrains Mono, las etiquetas, botones y navegación (Medium); los títulos siguen en Apus Serif, que se actualiza a su último dibujo (`-004c`). El sitio deja de cargar Google Fonts.
 - **1 ene 2027** — Apus 0.004: Regular e Italic más ligeras; Bold y Bold Italic con las correcciones a mano. El nombre de los archivos lleva la versión (`-004`, `-004b`) para saltar la caché.
 - **27 dic 2026** — El sitio adopta Apus, la tipografía propia, en lugar de Bricolage Grotesque e Instrument Sans.
 - **2 dic 2026** — El sitio adopta el sistema de diseño: Bricolage Grotesque, Instrument Sans y JetBrains Mono; tokens de color claros y oscuros; logos oficiales en `static/img/marca/`; visor de imágenes; detección de idioma del navegador; ajustes de chips y botones.

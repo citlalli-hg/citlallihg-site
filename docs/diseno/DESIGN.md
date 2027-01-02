@@ -4,7 +4,7 @@ Este archivo traduce el manual a valores exactos para producir piezas a mano o c
 
 ## 1. Tema visual y atmósfera
 
-Editorial, claro y estructurado. Fondo blanco o lavanda muy suave, títulos índigo profundo en grotesca de alto contraste, etiquetas mono en mayúsculas y un único acento carmesí. Densidad media: mucho aire alrededor de cada bloque y una idea por página. Las bandas índigo se reservan para portadas, aperturas y cifras de prueba.
+Editorial, claro y estructurado. Fondo blanco o lavanda muy suave, títulos índigo profundo en Apus Serif, etiquetas en Apus Sans, en mayúsculas, y un único acento carmesí. Densidad media: mucho aire alrededor de cada bloque y una idea por página. Las bandas índigo se reservan para portadas, aperturas y cifras de prueba.
 
 ## 2. Color y roles
 
@@ -40,13 +40,13 @@ Editorial, claro y estructurado. Fondo blanco o lavanda muy suave, títulos índ
 | `h1` | Apus Bold | 32 / 1.1, −0.007em | 700 | Título de página |
 | `h2` | Apus Bold | 24 / 1.2 | 700 | Sección |
 | `h3` | Apus Bold | 18 / 1.3 | 700 | Subtítulo |
-| `body` | Apus Regular | 16 / 1.6 | 400 | Cuerpo |
-| `body-sm` | Apus Regular | 14 / 1.5 | 400 | Notas, celdas |
-| `caption` | Apus Regular | 12 / 1.4 | 400 | Pies |
-| `eyebrow` | JetBrains Mono | 12 / 1.3, +0.08em, mayúsculas | 500 | Etiqueta de sección |
-| `data-label` | JetBrains Mono | 13 / 1.4 | 500 | Horas, montos |
+| `body` | Apus Sans Regular | 16 / 1.6 | 400 | Cuerpo |
+| `body-sm` | Apus Sans Regular | 14 / 1.5 | 400 | Notas, celdas |
+| `caption` | Apus Sans Regular | 12 / 1.4 | 400 | Pies |
+| `eyebrow` | Apus Sans Medium | 12 / 1.3, +0.08em, mayúsculas | 500 | Etiqueta de sección |
+| `data-label` | Apus Sans Medium | 13 / 1.4 | 500 | Horas, montos |
 
-Apus es la tipografía propia de Citlallihg. El sitio usa cuatro de sus fuentes: Regular 400, Italic, Bold 700 y Bold Italic, sin pesos intermedios. Los títulos de obras van en itálica. En la web se sirve desde `static/fonts/`; el dibujo vive en el repositorio `apus`.
+Apus es la tipografía propia de Citlallihg. Apus Serif Bold 700 lleva los títulos; Apus Sans Regular 400, Italic, Bold 700 y Bold Italic, el cuerpo. Los títulos de obras van en itálica. En la web se sirve desde `static/fonts/`; el dibujo vive en los repositorios `apus` (serif) y `apus-sans`. Apus Sans Medium 500 lleva las etiquetas, los botones y la navegación.
 
 Impresión: multiplica por 0.75 para pasar de px a pt (`body` = 12 pt en presentación, 10.5–11 pt en documento carta).
 
@@ -56,7 +56,7 @@ Impresión: multiplica por 0.75 para pasar de px a pt (`body` = 12 pt en present
 
 ### Botón
 
-- Primario: fondo `btn-bg`, texto `btn-ink`, radio de 4 px, 44 px de alto, mono 12 px en mayúsculas.
+- Primario: fondo `btn-bg`, texto `btn-ink`, radio de 4 px, 44 px de alto, Apus Sans Medium 12 px en mayúsculas.
 - Hover: `btn-bg-hover` y `btn-ink-hover`.
 - Secundario (fantasma): sin relleno, borde y texto en `heading`; hover con relleno `heading` y texto `surface`.
 - Sobre `surface-band`: invertir a `on-band` con texto `surface-band`.
@@ -99,7 +99,7 @@ Plano. Superficies (`surface` → `surface-soft` → `surface-band`) y espacio c
 
 ## 9. Guía para agentes
 
-Referencia rápida: fondo `#FFFFFF`, panel `#F2F5FA`, títulos `#2D235E`, cuerpo `#1B1630`, secundario `#5B5670`, acento `#E01D47` (texto pequeño `#B8123B`), banda `#2D235E` con texto blanco y etiquetas `#FDB3C5`. Títulos Apus Bold 700, cuerpo Apus Regular 400, etiquetas JetBrains Mono 500 en mayúsculas.
+Referencia rápida: fondo `#FFFFFF`, panel `#F2F5FA`, títulos `#2D235E`, cuerpo `#1B1630`, secundario `#5B5670`, acento `#E01D47` (texto pequeño `#B8123B`), banda `#2D235E` con texto blanco y etiquetas `#FDB3C5`. Títulos Apus Bold 700, cuerpo Apus Sans Regular 400, etiquetas Apus Sans Medium 500 en mayúsculas.
 
 Prompts listos:
 
