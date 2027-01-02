@@ -113,6 +113,7 @@ node scripts/check-traduccion.mjs
 
 ## Historial
 
+- **1 ene 2027** — Apus 0.004: Regular e Italic más ligeras y un poco más abiertas; Bold y Bold Italic con las correcciones a mano. El `?v=` de las fuentes cambia con cada versión para saltar la caché.
 - **27 dic 2026** — El sitio adopta Apus, la tipografía propia, en lugar de Bricolage Grotesque e Instrument Sans.
 - **2 dic 2026** — El sitio adopta el sistema de diseño: Bricolage Grotesque, Instrument Sans y JetBrains Mono; tokens de color claros y oscuros; logos oficiales en `static/img/marca/`; visor de imágenes; detección de idioma del navegador; ajustes de chips y botones.
 - **1 dic 2026** — Reconstrucción del sitio en Hugo: dos idiomas, escritos, casos, SEO, analítica, revisión por pull request y despliegue a staging.
