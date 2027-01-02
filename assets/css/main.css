@@ -1,5 +1,5 @@
 /* Apus — tipografía propia de Citlallihg (en desarrollo). Serif: Regular 400 y Bold 700, con sus itálicas.
-   Sans: Medium 500, para etiquetas, botones y navegación */
+   Sans: Regular 400 y Bold 700 con sus itálicas, para el cuerpo; Medium 500, para etiquetas, botones y navegación */
 @font-face {
   font-family: "Apus";
   src: url("/fonts/apus-regular-004c.woff2") format("woff2");
@@ -30,9 +30,37 @@
 }
 @font-face {
   font-family: "Apus Sans";
+  src: url("/fonts/apus-sans-regular-001.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Apus Sans";
+  src: url("/fonts/apus-sans-italic-001.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Apus Sans";
   src: url("/fonts/apus-sans-medium-001.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Apus Sans";
+  src: url("/fonts/apus-sans-bold-001.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Apus Sans";
+  src: url("/fonts/apus-sans-bolditalic-001.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -81,7 +109,7 @@
   --radius-pill: 999px;
 
   --font-display: "Apus", Georgia, "Times New Roman", serif;
-  --font-body: "Apus", Georgia, "Times New Roman", serif;
+  --font-body: "Apus Sans", "Segoe UI", system-ui, sans-serif;
   --font-sans: "Apus Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -165,6 +193,7 @@ a { color: inherit; }
   background: var(--surface-band);
   color: var(--on-band);
   font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -187,6 +216,7 @@ a { color: inherit; }
 .footer-note,
 .hero-date {
   font-family: var(--font-sans);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -423,6 +453,7 @@ body.menu-open { overflow: hidden; }
   padding: 0;
   list-style: none;
   font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -440,6 +471,7 @@ body.menu-open { overflow: hidden; }
 
 .menu-lang {
   font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -939,7 +971,7 @@ body.menu-open { overflow: hidden; }
   color: var(--muted);
   font-family: var(--font-body);
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.4;
   text-wrap: pretty;
 }
@@ -1211,6 +1243,7 @@ body.menu-open { overflow: hidden; }
   padding-top: var(--space-1);
   color: var(--muted);
   font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 1rem;
   transition: transform 140ms ease, color 140ms ease;
 }
@@ -1521,6 +1554,7 @@ body.menu-open { overflow: hidden; }
   background: var(--surface-band);
   color: var(--on-band);
   font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 1rem;
   line-height: 1;
   opacity: 0;
@@ -1574,6 +1608,7 @@ body.menu-open { overflow: hidden; }
   margin: 0;
   color: var(--on-band-muted);
   font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
 }
@@ -1641,6 +1676,7 @@ body.menu-open { overflow: hidden; }
   background: rgba(11, 9, 22, 0.65);
   color: var(--on-band);
   font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 1rem;
   cursor: pointer;
   transform: translateY(-50%);
@@ -1774,6 +1810,7 @@ body.lightbox-open { overflow: hidden; }
   background: none;
   color: var(--muted);
   font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 0.875rem;
   cursor: pointer;
 }
@@ -1912,10 +1949,10 @@ html.a11y-motion *::after { animation: none !important; transition: none !import
 }
 
 .service-card:hover { border-color: var(--heading); background: var(--surface-soft); }
-.service-num { font-family: var(--font-sans); font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--accent-ink); }
+.service-num { font-family: var(--font-sans); font-weight: 500; font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--accent-ink); }
 .service-card h2 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: var(--heading); }
 .service-card p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
-.service-more { margin-top: auto; padding-top: var(--space-2); font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
+.service-more { margin-top: auto; padding-top: var(--space-2); font-family: var(--font-sans); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
 
 .service-layout {
   display: grid;
